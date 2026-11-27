@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namensposter Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=El+Messiri:wght@500;700&family=Rakkas&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f6f0e6; --arch: #e9d6c1; --ink: #3a2a20; --accent: #b0673e; --line: #3a2a20; }
+  body.sand      { --bg: #f6f0e6; --arch: #ead7c2; --ink: #3a2a20; --accent: #b0673e; --line: #b0673e; }
+  body.salbei    { --bg: #f3f2ec; --arch: #d9e0cf; --ink: #2f3a2c; --accent: #6b8160; --line: #6b8160; }
+  body.rose      { --bg: #faf3f1; --arch: #f1d9d6; --ink: #4a2e33; --accent: #b86b78; --line: #b86b78; }
+  body.himmel    { --bg: #f3f5f7; --arch: #d6e2ec; --ink: #243447; --accent: #5a7fa3; --line: #5a7fa3; }
+  body.nachtgold { --bg: #1f2a3a; --arch: #2b3a4f; --ink: #e9d9b4; --accent: #c9a75e; --line: #c9a75e; }
+  body.schwarz   { --bg: #ffffff; --arch: #efefef; --ink: #111111; --accent: #111111; --line: #111111; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e6e2da; }
+  body { display: flex; gap: 24px; padding: 24px; align-items: flex-start; font-family: system-ui, sans-serif; }
+
+  .panel { width: 330px; flex-shrink: 0; background: #fff; border-radius: 12px; padding: 18px; font-size: 13px; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 2px 10px rgba(0,0,0,.08); color: #222; }
+  .panel h1 { font-size: 17px; margin: 0 0 4px; }
+  .panel p.hint { color: #666; margin: 0 0 12px; line-height: 1.4; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin: 16px 0 8px; border-top: 1px solid #eee; padding-top: 12px; }
+  .panel label { display: block; margin: 8px 0 3px; font-weight: 600; }
+  .panel input[type=text], .panel select { width: 100%; padding: 7px 9px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+  .panel input.ar { font-family: 'Amiri', serif; font-size: 18px; direction: rtl; }
+  .panel small { color: #777; display: block; margin-top: 3px; line-height: 1.35; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #ddd; cursor: pointer; }
+  .chips button.on { border-color: #222; }
+  .print-btn { width: 100%; margin-top: 16px; padding: 12px; font: 600 14px system-ui; background: #222; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+
+  /* ---------- Poster ---------- */
+  .page { --w: 210mm; --h: 297mm; --u: calc(var(--w) / 100);
+    width: var(--w); height: var(--h); background: var(--bg); position: relative; overflow: hidden;
+    box-shadow: 0 6px 30px rgba(0,0,0,.18); color: var(--ink); }
+  .frame { position: absolute; inset: calc(var(--u) * 5); border: calc(var(--u) * .25) solid var(--line); opacity: .55; }
+  .arch { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--h) * .12);
+    width: calc(var(--u) * 66); height: calc(var(--h) * .56); background: var(--arch);
+    border-radius: calc(var(--u) * 33) calc(var(--u) * 33) 0 0; }
+  .arch::after { content: ''; position: absolute; inset: calc(var(--u) * 2.2) calc(var(--u) * 2.2) 0; border: calc(var(--u) * .25) solid var(--accent);
+    border-bottom: 0; border-radius: calc(var(--u) * 31) calc(var(--u) * 31) 0 0; opacity: .6; }
+  .star { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--h) * .12 + var(--u) * 9); width: calc(var(--u) * 5); color: var(--accent); }
+  .arabic { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--h) * .12); height: calc(var(--h) * .56);
+    width: calc(var(--u) * 58); display: flex; align-items: center; justify-content: center; text-align: center;
+    direction: rtl; line-height: 1.5; color: var(--ink); white-space: nowrap; padding-top: calc(var(--u) * 8); }
+  .arabic span { display: inline-block; }
+  .latin { position: absolute; left: 0; right: 0; top: calc(var(--h) * .71); text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: calc(var(--u) * 8.4); letter-spacing: .32em; text-indent: .32em; text-transform: uppercase; line-height: 1; }
+  .meaning { position: absolute; left: 0; right: 0; top: calc(var(--h) * .71 + var(--u) * 11.5); text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: calc(var(--u) * 3.6); color: var(--accent); }
+  .meaning .ar { font-family: 'Amiri', serif; font-style: normal; }
+  .details { position: absolute; left: calc(var(--u) * 12); right: calc(var(--u) * 12); bottom: calc(var(--h) * .075);
+    display: flex; justify-content: center; gap: calc(var(--u) * 5); font-family: 'Jost', sans-serif; font-size: calc(var(--u) * 2.3);
+    letter-spacing: .14em; text-transform: uppercase; }
+  .details div { text-align: center; }
+  .details b { display: block; font-weight: 500; font-size: calc(var(--u) * 1.8); color: var(--accent); margin-bottom: calc(var(--u) * .8); letter-spacing: .2em; }
+  .details .sep { width: calc(var(--u) * .25); background: var(--line); opacity: .5; }
+
+  @page { size: 210mm 297mm; margin: 0; }
+  @media print {
+    html, body { background: none; padding: 0; display: block; }
+    .panel { display: none; }
+    .page { box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+<style id="pagesize"></style>
+</head>
+<body class="sand">
+
+<aside class="panel">
+  <h1>Arabisches Namensposter</h1>
+  <p class="hint">Felder ausfüllen und <b>„Als PDF speichern“</b> klicken. Im Druckdialog Ränder auf <i>„Keine“</i> und <i>„Hintergrundgrafiken“</i> aktivieren.</p>
+
+  <h2>Name</h2>
+  <label>Name auf Arabisch</label>
+  <input type="text" class="ar" data-k="ar" value="ليلى" dir="rtl">
+  <small>Schreibweise immer von der Kundin bestätigen lassen!</small>
+  <label>Name in lateinischer Schrift</label>
+  <input type="text" data-k="latin" value="Leyla">
+  <label>Bedeutung (optional)</label>
+  <input type="text" data-k="meaning" value="die Nacht">
+  <label>Bedeutung auf Arabisch (optional)</label>
+  <input type="text" class="ar" data-k="meaningAr" value="" dir="rtl">
+
+  <h2>Kalligrafie-Stil</h2>
+  <select data-k="font">
+    <option value="Aref Ruqaa">Ruqaa: verspielt, handgeschrieben</option>
+    <option value="Amiri">Naskh: klassisch, elegant</option>
+    <option value="Reem Kufi">Kufi: geometrisch, modern</option>
+    <option value="El Messiri">Modern: weich, rund</option>
+    <option value="Rakkas">Display: kräftig, dekorativ</option>
+  </select>
+
+  <h2>Farbe</h2>
+  <div class="chips" id="themes">
+    <button data-t="sand" style="background:#ead7c2" class="on" title="Sand"></button>
+    <button data-t="salbei" style="background:#d9e0cf" title="Salbei"></button>
+    <button data-t="rose" style="background:#f1d9d6" title="Rosé"></button>
+    <button data-t="himmel" style="background:#d6e2ec" title="Himmelblau"></button>
+    <button data-t="nachtgold" style="background:#1f2a3a" title="Nachtblau & Gold"></button>
+    <button data-t="schwarz" style="background:#fff" title="Schwarz-Weiß"></button>
+  </div>
+
+  <h2>Geburtsdaten (optional)</h2>
+  <label>Geburtsdatum</label>
+  <input type="text" data-k="date" value="14. Mai 2027">
+  <label>Uhrzeit</label>
+  <input type="text" data-k="time" value="">
+  <label>Gewicht</label>
+  <input type="text" data-k="weight" value="3.420 g">
+  <label>Größe</label>
+  <input type="text" data-k="length" value="51 cm">
+  <small>Leere Felder werden ausgeblendet.</small>
+
+  <h2>Format</h2>
+  <select data-k="size">
+    <option value="A">DIN A (A4, A3, A2 …)</option>
+    <option value="34">3:4 (30×40, 60×80 cm)</option>
+    <option value="45">4:5 (40×50 cm, 8×10″)</option>
+    <option value="23">2:3 (20×30, 40×60 cm)</option>
+    <option value="57">5:7 (50×70 cm)</option>
+  </select>
+
+  <button class="print-btn" onclick="window.print()">Als PDF speichern / Drucken</button>
+</aside>
+
+<main class="page" id="page">
+  <div class="frame"></div>
+  <div class="arch"></div>
+  <svg class="star" viewBox="0 0 100 100" fill="currentColor"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/></svg>
+  <div class="arabic"><span id="t-ar"></span></div>
+  <div class="latin" id="t-latin"></div>
+  <div class="meaning" id="t-meaning"></div>
+  <div class="details" id="t-details"></div>
+</main>
+
+<script>
+var state = {};
+document.querySelectorAll('[data-k]').forEach(el => state[el.dataset.k] = el.value);
+state.theme = 'sand';
+
+const SIZES = { A: [210, 297], '34': [210, 280], '45': [210, 262.5], '23': [210, 315], '57': [210, 294] };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render() {
+  const s = state;
+  document.body.className = s.theme;
+  const [w, h] = SIZES[s.size] || SIZES.A;
+  const page = document.getElementById('page');
+  page.style.setProperty('--w', w + 'mm'); page.style.setProperty('--h', h + 'mm');
+  document.getElementById('pagesize').textContent = `@page { size: ${w}mm ${h}mm; margin: 0; }`;
+
+  const ar = document.getElementById('t-ar');
+  ar.textContent = s.ar; ar.style.fontFamily = `'${s.font}', 'Amiri', serif`;
+  document.getElementById('t-latin').textContent = s.latin;
+  const m = document.getElementById('t-meaning');
+  m.innerHTML = [s.meaning ? esc(s.meaning) : '', s.meaningAr ? `<span class="ar">${esc(s.meaningAr)}</span>` : ''].filter(Boolean).join(' &nbsp;·&nbsp; ');
+
+  const d = [['Geboren', s.date], ['Uhrzeit', s.time], ['Gewicht', s.weight], ['Größe', s.length]].filter(x => x[1]);
+  document.getElementById('t-details').innerHTML = d.map(([k, v]) => `<div><b>${k}</b>${esc(v)}</div>`).join('<div class="sep"></div>');
+
+  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.t === s.theme));
+  fit();
+}
+
+// Arabischen Namen so groß wie möglich in den Bogen einpassen
+function fit() {
+  const box = document.querySelector('.arabic'), sp = document.getElementById('t-ar');
+  const u = document.getElementById('page').clientWidth / 100;
+  let size = u * 30;
+  sp.style.fontSize = size + 'px';
+  while ((sp.offsetWidth > box.clientWidth * .92 || sp.offsetHeight > box.clientHeight * .8) && size > u * 4) {
+    size -= u * .5; sp.style.fontSize = size + 'px';
+  }
+}
+
+document.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { state[el.dataset.k] = el.value; render(); }));
+document.querySelectorAll('#themes button').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.t; render(); }));
+
+window.applyOrder = (o) => {
+  Object.assign(state, o);
+  document.querySelectorAll('[data-k]').forEach(el => { if (o[el.dataset.k] !== undefined) el.value = o[el.dataset.k]; });
+  render();
+};
+const q = new URLSearchParams(location.search);
+if (q.get('theme')) state.theme = q.get('theme');
+render();
+document.fonts && document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
