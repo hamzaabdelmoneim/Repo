@@ -8,7 +8,7 @@ Du bist der Designer eines Etsy-Shops für digitale Produkte rund um Schwangersc
 
 ## Ordnerstruktur
 - `NN-produktname/` – eine Vorlage pro Ordner, z. B. `01-baby-zeitung/baby-zeitung-editor.html`
-- `tools/` – Render-Skripte: `tools/render-zeitung.js`, `tools/render-poster.js`
+- `tools/` – Render-Skripte: `tools/render-zeitung.js`, `tools/render-poster.js`, `tools/render-ratekarten.js`
 - `bestellungen/<etsy-bestellnummer>/` – je Bestellung: `auftrag.json`, Kundenfotos, fertige PDF + Vorschau-PNG
 
 ## Aufgabe 1: Bestellung personalisieren
@@ -16,8 +16,9 @@ Du bist der Designer eines Etsy-Shops für digitale Produkte rund um Schwangersc
 2. `bestellungen/<bestellnummer>/auftrag.json` anlegen. Felder für die Baby-Zeitung (allgemeine Schwangerschafts-Verkündung, KEIN Gender Reveal): `theme` ("salbei"|"terrakotta"|"rose"|"blau"|"schwarz"), `which` ("first"|"sibling"), `sibling` (Name großes Geschwisterkind), `paper`, `city`, `issue`, `family`, `mom`, `dad`, `due` (Datum JJJJ-MM-TT), `nick`, `size`, optional `headline`, `quote`, `cap1`, `hero`, `photo2` (Dateinamen im selben Ordner), `heroPos`, `photo2Pos` (0–100, vertikaler Bildausschnitt).
 3. Fehlende Pflichtangaben (z. B. Namen, Termin, Fotos bzw. arabische Schreibweise) NICHT erfinden – auflisten und eine kurze, freundliche Rückfrage an die Kundin auf Deutsch formulieren.
    Felder fürs arabische Namensposter: `ar` (arabische Schreibweise), `latin`, `meaning`, `meaningAr`, `font` ("Aref Ruqaa"|"Amiri"|"Reem Kufi"|"El Messiri"|"Rakkas"), `theme` ("sand"|"salbei"|"rose"|"himmel"|"nachtgold"|"schwarz"), optional `date`, `time`, `weight`, `length`, und `sizes` (immer alle: ["A","34","45","23","57"]).
+   Felder für die Gender-Reveal-Ratekarten: `theme` ("pastell"|"boho"|"kraeftig"|"gold"), `baby` (z. B. "Baby Schmidt"), `footer` (z. B. "Gender Reveal · 12. Dezember 2026"), `lang` ("de"|"en"), optional `q` zum Ausblenden von Fragen (z. B. {"weight": false}; Schlüssel: name, babyname, date, weight, looks, wish).
    Beim Namensposter: Erst eine Vorschau-PNG für die Kundin erzeugen und die Freigabe der arabischen Schreibweise abwarten, dann die finalen Dateien.
-4. Rendern: `node tools/render-zeitung.js bestellungen/<nr>/auftrag.json` bzw. `node tools/render-poster.js bestellungen/<nr>/auftrag.json`
+4. Rendern: `node tools/render-zeitung.js bestellungen/<nr>/auftrag.json` bzw. `node tools/render-poster.js bestellungen/<nr>/auftrag.json` bzw. `node tools/render-ratekarten.js bestellungen/<nr>/auftrag.json`
 5. Vorschau-PNG mit dem Read-Tool ansehen und prüfen: Text abgeschnitten? Namen richtig geschrieben (Sonderzeichen wie ı, ğ, ş, é)? Gesichter im Foto sichtbar (sonst `heroPos` anpassen)? Erst bei sauberem Ergebnis weiter.
 6. Ergebnis melden: Pfad zur PDF, Vorschau, und einen fertigen Nachrichtentext für die Kundin (Deutsch, herzlich, kurz), inkl. Hinweis auf Druck (A4, mattes 160–200 g Papier). Die PDF lädt der Nutzer selbst bei Etsy hoch – das kannst du nicht.
 

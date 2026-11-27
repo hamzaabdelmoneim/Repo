@@ -4,6 +4,7 @@
 |---|---|
 | `01-baby-zeitung/` | Baby-Zeitung zur Schwangerschaftsverkündung: Editor (im Browser öffnen), Vorschauen, Etsy-Listing |
 | `02-arabisches-namensposter/` | Arabisches Kalligrafie-Namensposter: Editor, Vorschauen, Etsy-Listing |
+| `03-gender-reveal-ratekarten/` | Gender Reveal: Ratekarten (4× A6) + Abstimmungs-Schild „Team Junge oder Team Mädchen?“ |
 | `tools/` | Skripte, die aus einer `auftrag.json` fertige PDFs erzeugen |
 | `bestellungen/` | ein Ordner pro Etsy-Bestellung |
 | `.claude/agents/` | Agenten `designer` und `marketing` für Claude Code |

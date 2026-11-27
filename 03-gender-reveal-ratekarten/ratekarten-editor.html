@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratekarten Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #fffaf5; --ink: #3d3340; --girl: #e48aa6; --girl-soft: #fbe3ea; --boy: #6fa3d1; --boy-soft: #e0edf8; --line: #cbbfc6; }
+  body.pastell { --bg: #fffaf5; --ink: #3d3340; --girl: #e48aa6; --girl-soft: #fbe3ea; --boy: #6fa3d1; --boy-soft: #e0edf8; --line: #cbbfc6; }
+  body.boho    { --bg: #f8f3ec; --ink: #4a3b33; --girl: #c98478; --girl-soft: #f2dfd9; --boy: #7f9aa8; --boy-soft: #dfe8ec; --line: #cdbfb2; }
+  body.kraeftig{ --bg: #ffffff; --ink: #222222; --girl: #e0457b; --girl-soft: #fde0ea; --boy: #2f7fd0; --boy-soft: #dcebfb; --line: #bbbbbb; }
+  body.gold    { --bg: #fbf7ef; --ink: #3b3226; --girl: #d99aa5; --girl-soft: #f6e4e6; --boy: #9bb6cc; --boy-soft: #e5edf3; --line: #c8a96a; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e6e2da; }
+  body { display: flex; gap: 24px; padding: 24px; align-items: flex-start; font-family: 'Jost', system-ui, sans-serif; color: var(--ink); }
+  .sheets { display: flex; flex-direction: column; gap: 24px; }
+
+  .panel { width: 330px; flex-shrink: 0; background: #fff; border-radius: 12px; padding: 18px; font: 13px system-ui, sans-serif; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 2px 10px rgba(0,0,0,.08); color: #222; }
+  .panel h1 { font-size: 17px; margin: 0 0 4px; }
+  .panel p.hint { color: #666; margin: 0 0 12px; line-height: 1.4; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin: 16px 0 8px; border-top: 1px solid #eee; padding-top: 12px; }
+  .panel label { display: block; margin: 8px 0 3px; font-weight: 600; }
+  .panel label.cb { font-weight: 400; display: flex; gap: 8px; align-items: center; margin: 5px 0; }
+  .panel input[type=text], .panel select { width: 100%; padding: 7px 9px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+  .chips { display: flex; gap: 6px; }
+  .chips button { flex: 1; padding: 7px 4px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; font: 12px system-ui; background: #fff; }
+  .chips button.on { border-color: #222; }
+  .chips i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 2px; vertical-align: -1px; }
+  .print-btn { width: 100%; margin-top: 16px; padding: 12px; font: 600 14px system-ui; background: #222; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+  .panel small { color: #777; display: block; margin-top: 3px; }
+
+  /* ---------- A4-Bogen mit 4 Karten ---------- */
+  .page { width: 210mm; height: 297mm; background: var(--bg); position: relative; box-shadow: 0 6px 30px rgba(0,0,0,.18); overflow: hidden; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; width: 100%; height: 100%; }
+  .cut-v, .cut-h { position: absolute; border: 0 dashed #b9b1b5; }
+  .cut-v { left: 50%; top: 0; bottom: 0; border-left-width: .25mm; }
+  .cut-h { top: 50%; left: 0; right: 0; border-top-width: .25mm; }
+  .card { padding: 8mm 8mm 6mm; display: flex; flex-direction: column; position: relative; }
+  .balloons { display: flex; justify-content: center; height: 17mm; margin-bottom: 1mm; }
+  .balloons svg { height: 100%; }
+  .title { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 25pt; text-align: center; line-height: 1; margin: 0; }
+  .title .g { color: var(--girl); } .title .b { color: var(--boy); }
+  .sub { text-align: center; font-size: 7.6pt; letter-spacing: .2em; text-transform: uppercase; margin: 2mm 0 3.5mm; }
+  .vote { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 3.5mm; }
+  .vote div { border-radius: 3mm; padding: 2.2mm 2mm; display: flex; align-items: center; justify-content: center; gap: 2mm; font-weight: 600; font-size: 9.5pt; letter-spacing: .06em; text-transform: uppercase; }
+  .vote .vg { background: var(--girl-soft); color: var(--girl); } .vote .vb { background: var(--boy-soft); color: var(--boy); }
+  .vote span.box { width: 4.2mm; height: 4.2mm; border: .45mm solid currentColor; border-radius: 1mm; background: #fff; flex-shrink: 0; }
+  .qs { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding-bottom: 2mm; }
+  .q { font-size: 9pt; display: flex; align-items: flex-end; gap: 2mm; white-space: nowrap; }
+  .q b { font-weight: 500; }
+  .q .ln { flex: 1; border-bottom: .3mm solid var(--line); height: 3.6mm; }
+  .q.two { flex-wrap: wrap; } .q.two .ln.full { flex-basis: 100%; margin-top: 6mm; }
+  .q .opt { display: inline-flex; align-items: center; gap: 1.2mm; margin-left: 2mm; }
+  .q .opt span { width: 3.2mm; height: 3.2mm; border: .3mm solid var(--ink); border-radius: .8mm; display: inline-block; }
+  .foot { text-align: center; font-family: 'Dancing Script', cursive; font-size: 12pt; color: var(--ink); opacity: .85; }
+
+  /* ---------- Abstimmungs-Schild ---------- */
+  .sign { display: flex; flex-direction: column; padding: 14mm 14mm 12mm; }
+  .sign .balloons { height: 28mm; margin-bottom: 3mm; }
+  .sign .title { font-size: 46pt; line-height: 1.05; }
+  .sign .title > span { display: block; }
+  .sign .title .or { font-size: 24pt; }
+  .sign .sub { font-size: 10pt; margin: 4mm 0 8mm; }
+  .teams { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .team { border-radius: 6mm; padding: 7mm 6mm; display: flex; flex-direction: column; align-items: center; }
+  .team.g { background: var(--girl-soft); color: var(--girl); } .team.b { background: var(--boy-soft); color: var(--boy); }
+  .team h2 { margin: 0; font-family: 'Dancing Script', cursive; font-size: 34pt; line-height: 1; }
+  .team.g h2 { color: var(--girl); } .team.b h2 { color: var(--boy); }
+  .team p { font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; margin: 2.5mm 0 0; }
+  .team .area { flex: 1; width: 100%; margin-top: 6mm; border: .5mm dashed currentColor; border-radius: 4mm; background: rgba(255,255,255,.45); display: flex; align-items: center; justify-content: center; font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; text-align: center; padding: 4mm; opacity: .75; }
+  .sign .foot { margin-top: 8mm; font-size: 18pt; }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: none; padding: 0; display: block; }
+    .panel { display: none; }
+    .sheets { display: block; }
+    .page { box-shadow: none; break-after: page; }
+    .page.hidden { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body class="pastell">
+
+<aside class="panel">
+  <h1>Ratekarten: Junge oder Mädchen?</h1>
+  <p class="hint">Felder ausfüllen und <b>„Als PDF speichern“</b>. Seite 1: vier Karten im Format A6 zum Ausschneiden. Seite 2: Abstimmungs-Schild (A4).</p>
+
+  <h2>Farbe</h2>
+  <div class="chips" id="themes">
+    <button data-t="pastell" class="on"><i style="background:#e48aa6"></i><i style="background:#6fa3d1"></i> Pastell</button>
+    <button data-t="boho"><i style="background:#c98478"></i><i style="background:#7f9aa8"></i> Boho</button>
+    <button data-t="kraeftig"><i style="background:#e0457b"></i><i style="background:#2f7fd0"></i> Kräftig</button>
+    <button data-t="gold"><i style="background:#d99aa5"></i><i style="background:#c8a96a"></i> Gold</button>
+  </div>
+
+  <h2>Texte</h2>
+  <label>Für wen ist das Baby?</label>
+  <input type="text" data-k="baby" value="Baby Schmidt">
+  <label>Fußzeile</label>
+  <input type="text" data-k="footer" value="Gender Reveal · 12. Dezember 2026">
+  <label>Sprache</label>
+  <select data-k="lang"><option value="de">Deutsch</option><option value="en">English</option></select>
+
+  <h2>Fragen auf der Karte</h2>
+  <label class="cb"><input type="checkbox" data-q="name" checked> Dein Name</label>
+  <label class="cb"><input type="checkbox" data-q="babyname" checked> Namensvorschlag</label>
+  <label class="cb"><input type="checkbox" data-q="date" checked> Geburtsdatum-Tipp</label>
+  <label class="cb"><input type="checkbox" data-q="weight" checked> Gewicht-Tipp</label>
+  <label class="cb"><input type="checkbox" data-q="looks" checked> Sieht aus wie Mama / Papa</label>
+  <label class="cb"><input type="checkbox" data-q="wish" checked> Ein Wunsch fürs Baby</label>
+  <small>Maximal 6 Fragen passen auf eine Karte.</small>
+
+  <h2>Seiten</h2>
+  <label class="cb"><input type="checkbox" id="show-cards" checked> Ratekarten (4 × A6)</label>
+  <label class="cb"><input type="checkbox" id="show-sign" checked> Abstimmungs-Schild (A4)</label>
+
+  <button class="print-btn" onclick="window.print()">Als PDF speichern / Drucken</button>
+  <small>Tipp: auf 250-g-Karton drucken, an den gestrichelten Linien schneiden.</small>
+</aside>
+
+<div class="sheets">
+  <main class="page" id="cards"><div class="grid" id="grid"></div><div class="cut-v"></div><div class="cut-h"></div></main>
+  <main class="page sign" id="sign"></main>
+</div>
+
+<script>
+var state = { theme: 'pastell', q: { name: true, babyname: true, date: true, weight: true, looks: true, wish: true } };
+document.querySelectorAll('[data-k]').forEach(el => state[el.dataset.k] = el.value);
+
+const T = {
+  de: { title: ['Junge', 'oder', 'Mädchen?'], sub: 'Gib deinen Tipp ab', girl: 'Mädchen', boy: 'Junge',
+        q: { name: 'Dein Name', babyname: 'Namensvorschlag', date: 'Geburtsdatum-Tipp', weight: 'Gewicht-Tipp', looks: 'Sieht aus wie', wish: 'Mein Wunsch fürs Baby' },
+        mama: 'Mama', papa: 'Papa',
+        signTitle: ['Team Junge', 'oder', 'Team Mädchen?'], signSub: 'Stimmt ab und markiert euer Team', tg: 'Team Mädchen', tb: 'Team Junge',
+        area: 'Hier Sticker, Herzen oder Wäscheklammern anbringen' },
+  en: { title: ['Boy', 'or', 'Girl?'], sub: 'Cast your vote', girl: 'Girl', boy: 'Boy',
+        q: { name: 'Your name', babyname: 'Name idea', date: 'Birthday guess', weight: 'Weight guess', looks: 'Will look like', wish: 'My wish for baby' },
+        mama: 'Mom', papa: 'Dad',
+        signTitle: ['Team Boy', 'or', 'Team Girl?'], signSub: 'Vote and pick your team', tg: 'Team Girl', tb: 'Team Boy',
+        area: 'Place your sticker, heart or clothespin here' }
+};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const balloons = `<svg viewBox="0 0 120 100">
+  <path d="M42 62 Q46 80 58 96" stroke="var(--line)" stroke-width="1.2" fill="none"/>
+  <path d="M78 58 Q72 78 60 96" stroke="var(--line)" stroke-width="1.2" fill="none"/>
+  <ellipse cx="40" cy="36" rx="22" ry="27" fill="var(--girl)"/><path d="M37 62 l3 -3 l3 3z" fill="var(--girl)"/>
+  <ellipse cx="80" cy="32" rx="22" ry="27" fill="var(--boy)"/><path d="M77 58 l3 -3 l3 3z" fill="var(--boy)"/>
+  <ellipse cx="32" cy="25" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(-20 32 25)"/>
+  <ellipse cx="72" cy="21" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(-20 72 21)"/>
+</svg>`;
+
+function card(t, s) {
+  const qs = ['name', 'babyname', 'date', 'weight', 'looks', 'wish'].filter(k => s.q[k]).map(k => {
+    if (k === 'looks') return `<div class="q"><b>${t.q.looks}:</b><span class="opt"><span></span>${t.mama}</span><span class="opt"><span></span>${t.papa}</span></div>`;
+    if (k === 'wish') return `<div class="q two"><b>${t.q.wish}:</b><span class="ln"></span><span class="ln full"></span></div>`;
+    return `<div class="q"><b>${t.q[k]}:</b><span class="ln"></span></div>`;
+  }).join('');
+  return `<div class="card">
+    <div class="balloons">${balloons}</div>
+    <p class="title"><span class="b">${t.title[0]}</span> ${t.title[1]} <span class="g">${t.title[2]}</span></p>
+    <p class="sub">${esc(s.baby)} · ${t.sub}</p>
+    <div class="vote"><div class="vb"><span class="box"></span>${t.boy}</div><div class="vg"><span class="box"></span>${t.girl}</div></div>
+    <div class="qs">${qs}</div>
+    <div class="foot">${esc(s.footer)}</div>
+  </div>`;
+}
+
+function render() {
+  const s = state, t = T[s.lang] || T.de;
+  document.body.className = s.theme;
+  document.getElementById('grid').innerHTML = card(t, s).repeat(4);
+  document.getElementById('sign').innerHTML = `
+    <div class="balloons">${balloons}</div>
+    <p class="title"><span class="b">${t.signTitle[0]}</span><span class="or">${t.signTitle[1]}</span><span class="g">${t.signTitle[2]}</span></p>
+    <p class="sub">${esc(s.baby)} · ${t.signSub}</p>
+    <div class="teams">
+      <div class="team b"><h2>${t.tb}</h2><div class="area">${t.area}</div></div>
+      <div class="team g"><h2>${t.tg}</h2><div class="area">${t.area}</div></div>
+    </div>
+    <div class="foot">${esc(s.footer)}</div>`;
+  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.t === s.theme));
+  document.querySelectorAll('[data-q]').forEach(c => c.checked = !!s.q[c.dataset.q]);
+}
+
+document.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { state[el.dataset.k] = el.value; render(); }));
+document.querySelectorAll('[data-q]').forEach(c => c.addEventListener('change', () => { state.q[c.dataset.q] = c.checked; render(); }));
+document.querySelectorAll('#themes button').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.t; render(); }));
+for (const [id, pg] of [['show-cards', 'cards'], ['show-sign', 'sign']])
+  document.getElementById(id).addEventListener('change', e => document.getElementById(pg).classList.toggle('hidden', !e.target.checked));
+
+window.applyOrder = (o) => {
+  if (o.q) o.q = { ...state.q, ...o.q };
+  Object.assign(state, o);
+  document.querySelectorAll('[data-k]').forEach(el => { if (o[el.dataset.k] !== undefined) el.value = o[el.dataset.k]; });
+  render();
+};
+const qp = new URLSearchParams(location.search);
+if (qp.get('theme')) state.theme = qp.get('theme');
+if (qp.get('lang')) state.lang = qp.get('lang');
+render();
+</script>
+</body>
+</html>
