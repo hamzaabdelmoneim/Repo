@@ -1,6 +1,6 @@
 // Erstellt das personalisierte Gender-Reveal-Party-Set.
 // Aufruf: node tools/render-party-set.js bestellungen/<id>/auftrag.json
-// auftrag.json Felder: theme ("pastell"|"boho"|"kraeftig"|"gold"), lang ("de"|"en"), parents, date, time, place, rsvp, dress,
+// auftrag.json Felder: theme ("pastell"|"boho"|"kraeftig"|"elegant"|"creme"|"gold"), motif ("ballons"|"baer"|"sterne"|"wolken"|"blumen"), lang ("de"|"en"), parents, date, time, place, rsvp, dress,
 // pages: { invites, story, welcome, toppers, banner, scratchBoy, scratchGirl } (true/false)
 // Ergebnis: party-set-<name>.pdf (alle Druckseiten), einladung-story-<name>.jpg (1080×1920 für WhatsApp/Instagram), Vorschau-PNGs
 const { chromium } = require('playwright');

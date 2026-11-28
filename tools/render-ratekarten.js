@@ -1,6 +1,6 @@
 // Erstellt personalisierte Gender-Reveal-Ratekarten (PDF: Seite 1 = 4 Karten A6, Seite 2 = Abstimmungs-Schild A4) + PNG-Vorschauen.
 // Aufruf: node tools/render-ratekarten.js bestellungen/<id>/auftrag.json
-// auftrag.json Felder: theme ("pastell"|"boho"|"kraeftig"|"gold"), baby (z. B. "Baby Schmidt"), footer (z. B. "Gender Reveal · 12. Dezember 2026"),
+// auftrag.json Felder: theme ("pastell"|"boho"|"kraeftig"|"elegant"|"creme"|"gold"), motif ("ballons"|"baer"|"sterne"|"wolken"|"blumen"), baby (z. B. "Baby Schmidt"), footer (z. B. "Gender Reveal · 12. Dezember 2026"),
 // lang ("de"|"en"), q (optional, z. B. {"weight": false} um Fragen auszublenden: name, babyname, date, weight, looks, wish)
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');

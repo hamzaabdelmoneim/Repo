@@ -8,6 +8,8 @@ Zwei unabhängige Produktlinien. Tipp: auf Etsy als getrennte Shop-Abschnitte an
 |---|---|
 | `01-baby-zeitung/` | Baby-Zeitung zur Schwangerschaftsverkündung: Editor (im Browser öffnen), Vorschauen, Etsy-Listing |
 | `03-gender-reveal-ratekarten/` | Gender Reveal: Ratekarten (4× A6) + Abstimmungs-Schild „Team Junge oder Team Mädchen?“ |
+| `06-gender-reveal-spiele-deko/` | Gender Reveal: Ammenmärchen-Spiel, Fotobox-Schilder, Tischschilder |
+| `shared/gr-motive.js` | Gemeinsame Motive für alle Gender-Reveal-Vorlagen (Ballons, Teddybär, Mond & Sterne, Wolke & Herzen, Wildblumen) |
 | `04-gender-reveal-party-set/` | Gender Reveal: Einladung (Druck + WhatsApp/Story), Willkommensschild, Cupcake-Topper, Wimpelkette, Rubbelkarten |
 
 **Linie B: Islamische Kalligrafie**
@@ -23,13 +25,15 @@ Zwei unabhängige Produktlinien. Tipp: auf Etsy als getrennte Shop-Abschnitte an
 |---|---|
 | `tools/` | Skripte, die aus einer `auftrag.json` fertige PDFs erzeugen |
 | `bestellungen/` | ein Ordner pro Etsy-Bestellung |
-| `.claude/agents/` | Agenten `designer` und `marketing` für Claude Code |
+| `recherche/` | Ergebnisse des Recherche-Agenten |
+| `.claude/agents/` | Agenten `designer`, `marketing` und `recherche` für Claude Code |
 
 ## Agenten benutzen
 Claude Code in diesem Ordner starten und z. B. schreiben:
 - „Designer: neue Bestellung 1234: Namensposter für Amira, Farbe Salbei, Ruqaa“
 - „Designer: entwirf eine Gender-Reveal-Einladung“
 - „Marketing: Wochenplan + 5 Reel-Skripte für die Baby-Zeitung“
+- „Recherche: Wo bekomme ich günstige Bilderrahmen 50×70 und was kostet der Versand?“
 
 ## Manuell
 Die `*-editor.html` im Browser öffnen, ausfüllen, „Als PDF speichern“.

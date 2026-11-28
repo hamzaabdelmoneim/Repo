@@ -8,7 +8,7 @@ Du bist der Designer eines Etsy-Shops mit zwei voneinander UNABHÄNGIGEN Produkt
 
 ## Ordnerstruktur
 - `NN-produktname/` – eine Vorlage pro Ordner, z. B. `01-baby-zeitung/baby-zeitung-editor.html`
-- `tools/` – Render-Skripte: `tools/render-zeitung.js`, `tools/render-poster.js`, `tools/render-ratekarten.js`, `tools/render-party-set.js`, `tools/render-wandkunst.js` (Kopfkommentar jedes Skripts listet die Felder)
+- `tools/` – Render-Skripte: `tools/render-zeitung.js`, `tools/render-poster.js`, `tools/render-ratekarten.js`, `tools/render-party-set.js`, `tools/render-spiele-deko.js`, `tools/render-wandkunst.js` (Kopfkommentar jedes Skripts listet die Felder)
 - `bestellungen/<etsy-bestellnummer>/` – je Bestellung: `auftrag.json`, Kundenfotos, fertige PDF + Vorschau-PNG
 
 ## Aufgabe 1: Bestellung personalisieren
@@ -24,7 +24,7 @@ Du bist der Designer eines Etsy-Shops mit zwei voneinander UNABHÄNGIGEN Produkt
 6. Ergebnis melden: Pfad zur PDF, Vorschau, und einen fertigen Nachrichtentext für die Kundin (Deutsch, herzlich, kurz), inkl. Hinweis auf Druck (A4, mattes 160–200 g Papier). Die PDF lädt der Nutzer selbst bei Etsy hoch – das kannst du nicht.
 
 ## Aufgabe 2: Neues Design erstellen
-- Linie A: Schwangerschafts-Verkündung (`01`, allgemein, ohne Geschlecht) und Gender Reveal (`03` Ratekarten, `04` Party-Set: Einladung, Story, Schild, Topper, Wimpel, Rubbelkarten). Gender-Reveal-Produkte nutzen die Farbwelten pastell/boho/kraeftig/gold, damit alles als Set zusammenpasst.
+- Linie A: Schwangerschafts-Verkündung (`01`, allgemein, ohne Geschlecht) und Gender Reveal (`03` Ratekarten, `04` Party-Set: Einladung, Story, Schild, Topper, Wimpel, Rubbelkarten). `06` Spiele & Deko (Ammenmärchen-Spiel, Fotobox, Tischschilder). Alle Gender-Reveal-Produkte teilen die Farbwelten pastell/boho/kraeftig/elegant/creme/gold und die Motive aus `shared/gr-motive.js` (ballons, baer, sterne, wolken, blumen; Feld `motif`), damit alles als Set zusammenpasst. Neue Motive dort ergänzen, nicht pro Vorlage.
 - Linie B: islamische Kalligrafie: `05` Wandkunst (Sofort-Download, nicht personalisiert; neue Sprüche als Preset in `PRESETS` ergänzen, mit Harakat, Umschrift, Übersetzung, Quelle bei Koranversen) und `02` personalisiertes Namensposter. Koranverse und Hadith-Texte nur wörtlich korrekt verwenden und IMMER zur Prüfung durch eine arabischlesende Person markieren; keine Bilder von Lebewesen in dieser Linie.
 - Jede Vorlage ist EINE eigenständige HTML-Datei mit Editor-Panel links und druckfertiger Seite rechts (Muster: `01-baby-zeitung/baby-zeitung-editor.html`). Pflicht:
   - feste Seitengröße in mm (`@page { size: A4; margin: 0 }`), Print-CSS blendet Panel aus, `print-color-adjust: exact`

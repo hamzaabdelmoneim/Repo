@@ -1,6 +1,6 @@
 # Etsy-Listings: Gender-Reveal-Party-Set
 
-Es gibt drei Listings. Alle nutzen dieselben 4 Farbwelten wie die Ratekarten und passen deshalb als Set zusammen.
+Es gibt drei Listings. Alle nutzen dieselben 6 Farbwelten (Pastell, Boho, Kräftig, Elegant, Creme, Gold) und 5 Motive (Ballons, Teddybär, Mond & Sterne, Wolke & Herzen, Wildblumen) wie die Ratekarten und passen deshalb als Set zusammen. Tipp: Jedes Motiv als eigenes Listing einstellen (z. B. „Teddybär Gender Reveal Set: Wir können es kaum erwarten“). So erscheinen mehr Listings in der Suche.
 
 ---
 
@@ -15,7 +15,7 @@ Gender Reveal Party Set personalisiert | Einladung + WhatsApp Einladung + Willko
 gender reveal, gender reveal party, gender reveal deko, junge oder mädchen, gender reveal set, einladung gender, cupcake topper, wimpelkette baby, willkommensschild, team junge, team mädchen, boy or girl, babyparty deko
 
 **Personalisierungsfeld (Pflicht):**
-> Bitte angeben: Namen der Eltern · Datum & Uhrzeit · Ort · Zusage (bis wann, bei wem) · optional Dresscode · Farbe (Pastell, Boho, Kräftig, Gold) · Sprache (Deutsch / Englisch)
+> Bitte angeben: Namen der Eltern · Datum & Uhrzeit · Ort · Zusage (bis wann, bei wem) · optional Dresscode · Farbe (Pastell, Boho, Kräftig, Elegant, Creme, Gold) · Motiv (Ballons, Teddybär, Mond & Sterne, Wolke & Herzen, Wildblumen) · Sprache (Deutsch / Englisch)
 
 **Beschreibung:**
 Alles für eure Gender-Reveal-Party in einem Set, perfekt aufeinander abgestimmt 💙💗

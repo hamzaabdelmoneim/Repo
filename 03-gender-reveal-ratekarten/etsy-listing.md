@@ -9,7 +9,7 @@ Gender Reveal Ratekarten personalisiert | Junge oder Mädchen Tippkarten | Team 
 gender reveal, gender reveal party, ratekarten, junge oder mädchen, team junge, team mädchen, gender reveal spiel, babyparty spiel, tippkarten baby, gender reveal deko, boy or girl, he or she, babyshower spiel
 
 **Personalisierungsfeld (Pflicht):**
-> Bitte angeben: Name auf den Karten (z. B. „Baby Schmidt“) · Datum der Party · Farbe (Pastell, Boho, Kräftig, Gold) · Sprache (Deutsch / Englisch) · optional: Fragen, die weggelassen werden sollen
+> Bitte angeben: Name auf den Karten (z. B. „Baby Schmidt“) · Datum der Party · Farbe (Pastell, Boho, Kräftig, Elegant, Creme, Gold) · Motiv (Ballons, Teddybär, Mond & Sterne, Wolke & Herzen, Wildblumen) · Sprache (Deutsch / Englisch) · optional: Fragen, die weggelassen werden sollen
 
 **Beschreibung:**
 
@@ -20,7 +20,7 @@ Das perfekte Spiel für eure Gender-Reveal-Party! Jeder Gast tippt auf einer Kar
 ✔ PDF mit 4 Ratekarten (A6) pro A4-Seite, beliebig oft druckbar
 ✔ Abstimmungs-Schild „Team Junge oder Team Mädchen?“ in A4 (lässt sich im Copyshop auch auf A3/A2 vergrößern)
 ✔ Personalisiert mit eurem Namen und Datum
-✔ 4 Farbwelten, Deutsch oder Englisch
+✔ 6 Farbwelten, 5 Motive, Deutsch oder Englisch
 
 **Auf den Karten:** Junge/Mädchen-Tipp, Name des Gasts, Namensvorschlag, Geburtsdatum-Tipp, Gewicht-Tipp, „Sieht aus wie Mama/Papa“ und ein Wunsch fürs Baby.
 

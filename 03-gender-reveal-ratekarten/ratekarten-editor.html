@@ -12,6 +12,8 @@
   body.pastell { --bg: #fffaf5; --ink: #3d3340; --girl: #e48aa6; --girl-soft: #fbe3ea; --boy: #6fa3d1; --boy-soft: #e0edf8; --line: #cbbfc6; }
   body.boho    { --bg: #f8f3ec; --ink: #4a3b33; --girl: #c98478; --girl-soft: #f2dfd9; --boy: #7f9aa8; --boy-soft: #dfe8ec; --line: #cdbfb2; }
   body.kraeftig{ --bg: #ffffff; --ink: #222222; --girl: #e0457b; --girl-soft: #fde0ea; --boy: #2f7fd0; --boy-soft: #dcebfb; --line: #bbbbbb; }
+  body.elegant { --bg: #faf6f2; --ink: #2c3345; --girl: #c98d97; --girl-soft: #f3e1e3; --boy: #34496e; --boy-soft: #dfe4ee; --line: #c4ad86; }
+  body.creme   { --bg: #f8f2ea; --ink: #4b3d33; --girl: #e2a3a6; --girl-soft: #f6e1df; --boy: #8db0c8; --boy-soft: #e1eaf1; --line: #cdb9a3; }
   body.gold    { --bg: #fbf7ef; --ink: #3b3226; --girl: #d99aa5; --girl-soft: #f6e4e6; --boy: #9bb6cc; --boy-soft: #e5edf3; --line: #c8a96a; }
 
   * { box-sizing: border-box; }
@@ -98,6 +100,12 @@
     <button data-t="kraeftig"><i style="background:#e0457b"></i><i style="background:#2f7fd0"></i> Kräftig</button>
     <button data-t="gold"><i style="background:#d99aa5"></i><i style="background:#c8a96a"></i> Gold</button>
   </div>
+  <div class="chips" id="themes2" style="margin-top:6px">
+    <button data-t="elegant"><i style="background:#c98d97"></i><i style="background:#34496e"></i> Elegant</button>
+    <button data-t="creme"><i style="background:#e2a3a6"></i><i style="background:#8db0c8"></i> Creme</button>
+  </div>
+  <label>Motiv</label>
+  <select data-k="motif"><option value="ballons">Ballons</option><option value="baer">Teddybär</option><option value="sterne">Mond &amp; Sterne</option><option value="wolken">Wolke &amp; Herzen</option><option value="blumen">Wildblumen</option></select>
 
   <h2>Texte</h2>
   <label>Für wen ist das Baby?</label>
@@ -129,8 +137,9 @@
   <main class="page sign" id="sign"></main>
 </div>
 
+<script src="../shared/gr-motive.js"></script>
 <script>
-var state = { theme: 'pastell', q: { name: true, babyname: true, date: true, weight: true, looks: true, wish: true } };
+var state = { theme: 'pastell', motif: 'ballons', q: { name: true, babyname: true, date: true, weight: true, looks: true, wish: true } };
 document.querySelectorAll('[data-k]').forEach(el => state[el.dataset.k] = el.value);
 
 const T = {
@@ -147,14 +156,7 @@ const T = {
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const balloons = `<svg viewBox="0 0 120 100">
-  <path d="M42 62 Q46 80 58 96" stroke="var(--line)" stroke-width="1.2" fill="none"/>
-  <path d="M78 58 Q72 78 60 96" stroke="var(--line)" stroke-width="1.2" fill="none"/>
-  <ellipse cx="40" cy="36" rx="22" ry="27" fill="var(--girl)"/><path d="M37 62 l3 -3 l3 3z" fill="var(--girl)"/>
-  <ellipse cx="80" cy="32" rx="22" ry="27" fill="var(--boy)"/><path d="M77 58 l3 -3 l3 3z" fill="var(--boy)"/>
-  <ellipse cx="32" cy="25" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(-20 32 25)"/>
-  <ellipse cx="72" cy="21" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(-20 72 21)"/>
-</svg>`;
+let balloons = GR_MOTIVE.ballons();
 
 function card(t, s) {
   const qs = ['name', 'babyname', 'date', 'weight', 'looks', 'wish'].filter(k => s.q[k]).map(k => {
@@ -173,6 +175,7 @@ function card(t, s) {
 }
 
 function render() {
+  balloons = (GR_MOTIVE[state.motif] || GR_MOTIVE.ballons)();
   const s = state, t = T[s.lang] || T.de;
   document.body.className = s.theme;
   document.getElementById('grid').innerHTML = card(t, s).repeat(4);
@@ -185,13 +188,13 @@ function render() {
       <div class="team g"><h2>${t.tg}</h2><div class="area">${t.area}</div></div>
     </div>
     <div class="foot">${esc(s.footer)}</div>`;
-  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.t === s.theme));
+  document.querySelectorAll('#themes button, #themes2 button').forEach(b => b.classList.toggle('on', b.dataset.t === s.theme));
   document.querySelectorAll('[data-q]').forEach(c => c.checked = !!s.q[c.dataset.q]);
 }
 
 document.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { state[el.dataset.k] = el.value; render(); }));
 document.querySelectorAll('[data-q]').forEach(c => c.addEventListener('change', () => { state.q[c.dataset.q] = c.checked; render(); }));
-document.querySelectorAll('#themes button').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.t; render(); }));
+document.querySelectorAll('#themes button, #themes2 button').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.t; render(); }));
 for (const [id, pg] of [['show-cards', 'cards'], ['show-sign', 'sign']])
   document.getElementById(id).addEventListener('change', e => document.getElementById(pg).classList.toggle('hidden', !e.target.checked));
 
