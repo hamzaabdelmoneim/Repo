@@ -14,7 +14,7 @@ Zwei unabhängige Produktlinien. Tipp: auf Etsy als getrennte Shop-Abschnitte an
 
 | Ordner | Inhalt |
 |---|---|
-| `05-islamische-wandkunst/` | Bismillah, Alhamdulillah, Mashallah & Co. als Sofort-Download-Poster (10 Motive, 6 Farben, 3 Layouts) |
+| `05-islamische-wandkunst/` | `premium-editor.html`: Querformat-Leinwand mit Gold-Relief auf Putz, Ton-in-Ton-Relief, Gold auf Schwarz, Schwarz minimal. Nimmt echte Kalligrafie-Dateien (PNG/SVG) und veredelt sie automatisch. `wandkunst-editor.html`: einfache Poster (Bogen/Kreis) |
 | `02-arabisches-namensposter/` | Personalisiertes Namensposter in arabischer Kalligrafie |
 
 **Werkzeuge**

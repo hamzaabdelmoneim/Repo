@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium Wandkunst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e6e2da; }
+  body { display: flex; gap: 24px; padding: 24px; align-items: flex-start; font-family: system-ui, sans-serif; }
+
+  .panel { width: 330px; flex-shrink: 0; background: #fff; border-radius: 12px; padding: 18px; font-size: 13px; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 2px 10px rgba(0,0,0,.08); color: #222; }
+  .panel h1 { font-size: 17px; margin: 0 0 4px; }
+  .panel p.hint { color: #666; margin: 0 0 12px; line-height: 1.4; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin: 16px 0 8px; border-top: 1px solid #eee; padding-top: 12px; }
+  .panel label { display: block; margin: 8px 0 3px; font-weight: 600; }
+  .panel label.cb { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+  .panel input[type=text], .panel select, .panel textarea { width: 100%; padding: 7px 9px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+  .panel textarea.ar { font-family: 'Amiri', serif; font-size: 18px; direction: rtl; min-height: 60px; }
+  .panel small { color: #777; display: block; margin-top: 3px; line-height: 1.35; }
+  .print-btn { width: 100%; margin-top: 16px; padding: 12px; font: 600 14px system-ui; background: #222; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+
+  /* ---------- Kunstwerk ---------- */
+  .page { --w: 297mm; --h: 198mm; --u: calc(var(--w) / 100); width: var(--w); height: var(--h); position: relative; overflow: hidden; box-shadow: 0 6px 30px rgba(0,0,0,.18); }
+  .bg { position: absolute; inset: 0; }
+  .art-wrap { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; }
+  .art { display: inline-block; direction: rtl; white-space: nowrap; line-height: 2.1; text-align: center; }
+  .art.img { background-size: 100% 100%; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+  .label { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Cormorant Garamond', serif; }
+  .label .tr { font-weight: 600; letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; font-size: calc(var(--u) * 1.5); }
+  .label .de { font-style: italic; font-size: calc(var(--u) * 1.3); margin-top: calc(var(--u) * .6); opacity: .8; }
+
+  /* Gold (Text oder Bild-Maske) */
+  .gold { background-image: linear-gradient(160deg, #7a5a22 0%, #d9b96a 18%, #fff0b8 30%, #b48a3c 46%, #f1d88f 62%, #8c6a2a 80%, #e2c47a 100%); color: transparent; }
+  .gold:not(.img) { -webkit-background-clip: text; background-clip: text; }
+
+  /* Stil 1: Gold-Relief auf Putz */
+  .s-goldputz .bg { background: #efe7da; }
+  .s-goldputz .art { filter: drop-shadow(calc(var(--u) * -.05) calc(var(--u) * -.05) 0 rgba(255,250,235,.8)) drop-shadow(calc(var(--u) * .12) calc(var(--u) * .18) calc(var(--u) * .12) rgba(60,40,10,.45)) drop-shadow(calc(var(--u) * .4) calc(var(--u) * .6) calc(var(--u) * .7) rgba(60,40,10,.22)); }
+  .s-goldputz .label { color: #7c6236; }
+  /* Stil 2: Ton-in-Ton-Relief (Putz) */
+  .s-relief .bg { background: #ece3d4; }
+  .s-relief .art { color: #efe7d9; filter: drop-shadow(calc(var(--u) * -.1) calc(var(--u) * -.1) calc(var(--u) * .05) rgba(255,255,250,.95)) drop-shadow(calc(var(--u) * .15) calc(var(--u) * .2) calc(var(--u) * .1) rgba(90,70,40,.5)) drop-shadow(calc(var(--u) * .5) calc(var(--u) * .8) calc(var(--u) * .9) rgba(90,70,40,.25)); }
+  .s-relief .art.img { background: #e9e0cf; }
+  .s-relief .label { color: #8a7656; }
+  /* Stil 3: Gold auf Creme (flach, Folienoptik) */
+  .s-goldcreme .bg { background: #f7f2e8; }
+  .s-goldcreme .label { color: #9a7a3e; }
+  /* Stil 4: Gold auf Schwarz */
+  .s-goldschwarz .bg { background: radial-gradient(ellipse at 50% 40%, #2a2724, #111 75%); }
+  .s-goldschwarz .art { filter: drop-shadow(0 calc(var(--u) * .2) calc(var(--u) * .4) rgba(0,0,0,.6)); }
+  .s-goldschwarz .label { color: #cbb07a; }
+  /* Stil 5: Schwarz minimal */
+  .s-minimal .bg { background: #fbfaf7; }
+  .s-minimal .art { color: #161616; }
+  .s-minimal .art.img { background: #161616; }
+  .s-minimal .label { color: #333; }
+
+  .texture { position: absolute; inset: 0; pointer-events: none; }
+
+  @page { size: 297mm 198mm; margin: 0; }
+  @media print {
+    html, body { background: none; padding: 0; display: block; }
+    .panel { display: none; }
+    .page { box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+<style id="pagesize"></style>
+</head>
+<body>
+
+<aside class="panel">
+  <h1>Premium Wandkunst</h1>
+  <p class="hint">Querformat-Leinwand im Stil von Gold- und Putz-Relief. Am besten mit <b>echter Kalligrafie als Bilddatei</b> (PNG/SVG mit transparentem Hintergrund). Ohne Datei wird eine Kalligrafie-Schrift verwendet.</p>
+
+  <h2>Spruch</h2>
+  <select id="preset"></select>
+  <label>Arabischer Text</label>
+  <textarea class="ar" data-k="ar" dir="rtl"></textarea>
+  <label>Umschrift</label>
+  <input type="text" data-k="tr">
+  <label>Übersetzung</label>
+  <input type="text" data-k="de">
+  <label class="cb"><input type="checkbox" data-c="showLabel"> Umschrift/Übersetzung zeigen</label>
+
+  <h2>Kalligrafie</h2>
+  <label>Eigene Kalligrafie-Datei (empfohlen)</label>
+  <input type="file" accept="image/png,image/svg+xml,image/webp" id="callifile">
+  <small>Schwarze Kalligrafie auf transparentem Hintergrund. Sie wird automatisch vergoldet bzw. als Relief dargestellt.</small>
+  <label>Sonst Schrift</label>
+  <select data-k="font">
+    <option value="Gulzar">Nastaliq: fließend (Gulzar)</option>
+    <option value="Noto Nastaliq Urdu">Nastaliq: klassisch</option>
+    <option value="Amiri">Naskh: klassisch (Amiri)</option>
+    <option value="Aref Ruqaa">Ruqaa</option>
+  </select>
+  <label>Größe der Kalligrafie</label>
+  <input type="range" min="40" max="100" value="78" data-k="scale">
+
+  <h2>Stil</h2>
+  <select data-k="style">
+    <option value="goldputz">Gold-Relief auf Putz</option>
+    <option value="relief">Ton-in-Ton-Relief (Putz)</option>
+    <option value="goldcreme">Gold auf Creme</option>
+    <option value="goldschwarz">Gold auf Schwarz</option>
+    <option value="minimal">Schwarz minimal</option>
+  </select>
+
+  <h2>Format</h2>
+  <select data-k="size">
+    <option value="32">Quer 3:2 (60×40, 90×60, 120×80 cm)</option>
+    <option value="21">Quer 2:1 (100×50, 140×70 cm)</option>
+    <option value="43">Quer 4:3 (80×60 cm)</option>
+    <option value="A">Hoch DIN A (A3, A2 …)</option>
+    <option value="34">Hoch 3:4 (30×40, 60×80 cm)</option>
+  </select>
+
+  <button class="print-btn" onclick="window.print()">Als PDF speichern / Drucken</button>
+</aside>
+
+<main class="page s-goldputz" id="page">
+  <div class="bg"></div>
+  <svg class="texture" id="texture" preserveAspectRatio="none"></svg>
+  <div class="art-wrap" id="wrap"><span class="art" id="art"></span></div>
+  <div class="label" id="label"><div class="tr" id="t-tr"></div><div class="de" id="t-de"></div></div>
+</main>
+
+<script>
+const PRESETS = {
+  bayt:        { name: 'Allahumma barik lana fi baytina', ar: 'اللَّهُمَّ بَارِكْ لَنَا فِي بَيْتِنَا', tr: 'Allahumma barik lana fi baytina', de: 'O Allah, segne unser Zuhause' },
+  nur:         { name: 'Allahu nuru as-samawati wal-ard (24:35)', ar: 'اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ', tr: 'Allahu nuru as-samawati wal-ard', de: 'Allah ist das Licht der Himmel und der Erde' },
+  bismillah:   { name: 'Bismillah', ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', tr: 'Bismillahir Rahmanir Rahim', de: 'Im Namen Allahs, des Allerbarmers, des Barmherzigen' },
+  alhamdulillah:{ name: 'Alhamdulillah', ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alhamdulillah', de: 'Alles Lob gebührt Allah' },
+  subhanallah: { name: 'SubhanAllah', ar: 'سُبْحَانَ اللَّهِ', tr: 'SubhanAllah', de: 'Gepriesen sei Allah' },
+  allahuakbar: { name: 'Allahu Akbar', ar: 'اللَّهُ أَكْبَرُ', tr: 'Allahu Akbar', de: 'Allah ist größer' },
+  mashallah:   { name: 'Mashallah Tabarakallah', ar: 'مَا شَاءَ اللَّهُ تَبَارَكَ اللَّهُ', tr: 'Mashallah Tabarakallah', de: 'Was Allah will, gesegnet sei Allah' },
+  custom:      { name: 'Eigener Text …', ar: '', tr: '', de: '' },
+};
+var state = { preset: 'bayt', style: 'goldputz', font: 'Gulzar', size: '32', scale: '78', showLabel: false, image: null, ...PRESETS.bayt };
+const SIZES = { '32': [297, 198], '21': [297, 148.5], '43': [297, 222.75], 'A': [210, 297], '34': [210, 280] };
+
+const sel = document.getElementById('preset');
+sel.innerHTML = Object.entries(PRESETS).map(([k, p]) => `<option value="${k}">${p.name}</option>`).join('');
+sel.addEventListener('change', () => { state.preset = sel.value; if (sel.value !== 'custom') Object.assign(state, PRESETS[sel.value]); sync(); render(); });
+function sync() {
+  sel.value = state.preset;
+  document.querySelectorAll('[data-k]').forEach(el => { if (state[el.dataset.k] !== undefined) el.value = state[el.dataset.k]; });
+  document.querySelectorAll('[data-c]').forEach(el => el.checked = !!state[el.dataset.c]);
+}
+
+// Putz-Struktur: feine Körnung + grobe Spachtelspuren, per Licht beleuchtet
+function texture(style, w, h) {
+  const t = document.getElementById('texture');
+  t.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  if (style === 'minimal' || style === 'goldcreme') {
+    t.innerHTML = `<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0"/></filter><rect width="100%" height="100%" filter="url(#paper)"/>`;
+    return;
+  }
+  const light = style === 'goldschwarz' ? '#3a342c' : '#fffaf0';
+  const op = style === 'goldschwarz' ? .45 : .55;
+  t.innerHTML = `
+    <filter id="plaster" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="${0.9 / (w / 297)}" numOctaves="2" seed="7" result="fine"/>
+      <feTurbulence type="fractalNoise" baseFrequency="${0.035 / (w / 297)} ${0.06 / (w / 297)}" numOctaves="2" seed="11" result="coarse"/>
+      <feComposite in="fine" in2="coarse" operator="arithmetic" k2=".18" k3="1" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="1.3" lighting-color="${light}" result="lit"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#plaster)" style="mix-blend-mode:multiply" opacity="${op}"/>`;
+}
+
+function render() {
+  const s = state, page = document.getElementById('page');
+  page.className = 'page s-' + s.style;
+  const [w, h] = SIZES[s.size] || SIZES['32'];
+  page.style.setProperty('--w', w + 'mm'); page.style.setProperty('--h', h + 'mm');
+  document.getElementById('pagesize').textContent = `@page { size: ${w}mm ${h}mm; margin: 0; }`;
+  texture(s.style, w, h);
+
+  const art = document.getElementById('art'), wrap = document.getElementById('wrap');
+  const gold = ['goldputz', 'goldcreme', 'goldschwarz'].includes(s.style);
+  art.className = 'art' + (gold ? ' gold' : '') + (s.image ? ' img' : '');
+  const pw = page.clientWidth, ph = page.clientHeight;
+  const maxW = pw * (+s.scale / 100), maxH = ph * (s.showLabel ? .58 : .7);
+  wrap.style.width = maxW + 'px'; wrap.style.height = maxH + 'px';
+  wrap.style.top = s.showLabel ? '44%' : '50%';
+
+  if (s.image) {
+    art.textContent = '';
+    art.style.fontSize = ''; art.style.fontFamily = '';
+    const ratio = s.imageRatio || 2;
+    let aw = maxW, ah = aw / ratio; if (ah > maxH) { ah = maxH; aw = ah * ratio; }
+    art.style.width = aw + 'px'; art.style.height = ah + 'px';
+    art.style.webkitMaskImage = art.style.maskImage = `url(${s.image})`;
+  } else {
+    art.style.width = art.style.height = ''; art.style.webkitMaskImage = art.style.maskImage = '';
+    art.textContent = s.ar;
+    art.style.fontFamily = `'${s.font}', 'Amiri', serif`;
+    let size = pw * .2; art.style.fontSize = size + 'px';
+    while ((art.offsetWidth > maxW || art.offsetHeight > maxH * 1.15) && size > 8) { size *= .96; art.style.fontSize = size + 'px'; }
+  }
+  const lab = document.getElementById('label');
+  lab.style.display = s.showLabel ? '' : 'none';
+  lab.style.top = (ph * .44 + maxH / 2 + ph * .04) + 'px';
+  document.getElementById('t-tr').textContent = s.tr;
+  document.getElementById('t-de').textContent = s.de ? `„${s.de}“` : '';
+}
+
+document.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { state[el.dataset.k] = el.value; if (el.dataset.k === 'ar') { state.preset = 'custom'; sel.value = 'custom'; } render(); }));
+document.querySelectorAll('[data-c]').forEach(el => el.addEventListener('change', () => { state[el.dataset.c] = el.checked; render(); }));
+document.getElementById('callifile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => { state.image = r.result; state.imageRatio = im.naturalWidth / im.naturalHeight; render(); }; im.src = r.result; };
+  r.readAsDataURL(f);
+});
+window.applyOrder = (o) => { if (o.preset && PRESETS[o.preset]) Object.assign(state, PRESETS[o.preset]); Object.assign(state, o); sync(); render(); };
+sync(); render();
+document.fonts && document.fonts.ready.then(render);
+</script>
+</body>
+</html>
