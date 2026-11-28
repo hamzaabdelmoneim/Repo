@@ -1,10 +1,26 @@
 # Etsy-Shop: digitale Vorlagen
 
+Zwei unabhängige Produktlinien. Tipp: auf Etsy als getrennte Shop-Abschnitte anlegen (oder später als zwei eigene Shops).
+
+**Linie A: Baby & Gender Reveal**
+
 | Ordner | Inhalt |
 |---|---|
 | `01-baby-zeitung/` | Baby-Zeitung zur Schwangerschaftsverkündung: Editor (im Browser öffnen), Vorschauen, Etsy-Listing |
-| `02-arabisches-namensposter/` | Arabisches Kalligrafie-Namensposter: Editor, Vorschauen, Etsy-Listing |
 | `03-gender-reveal-ratekarten/` | Gender Reveal: Ratekarten (4× A6) + Abstimmungs-Schild „Team Junge oder Team Mädchen?“ |
+| `04-gender-reveal-party-set/` | Gender Reveal: Einladung (Druck + WhatsApp/Story), Willkommensschild, Cupcake-Topper, Wimpelkette, Rubbelkarten |
+
+**Linie B: Islamische Kalligrafie**
+
+| Ordner | Inhalt |
+|---|---|
+| `05-islamische-wandkunst/` | Bismillah, Alhamdulillah, Mashallah & Co. als Sofort-Download-Poster (10 Motive, 6 Farben, 3 Layouts) |
+| `02-arabisches-namensposter/` | Personalisiertes Namensposter in arabischer Kalligrafie |
+
+**Werkzeuge**
+
+| Ordner | Inhalt |
+|---|---|
 | `tools/` | Skripte, die aus einer `auftrag.json` fertige PDFs erzeugen |
 | `bestellungen/` | ein Ordner pro Etsy-Bestellung |
 | `.claude/agents/` | Agenten `designer` und `marketing` für Claude Code |

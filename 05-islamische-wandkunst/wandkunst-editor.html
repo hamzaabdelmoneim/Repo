@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islamische Wandkunst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Scheherazade+New:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f6f0e6; --shape: #ead7c2; --ink: #3a2a20; --accent: #b0673e; }
+  body.sand      { --bg: #f6f0e6; --shape: #ead7c2; --ink: #3a2a20; --accent: #b0673e; }
+  body.salbei    { --bg: #f3f2ec; --shape: #d9e0cf; --ink: #2f3a2c; --accent: #6b8160; }
+  body.terrakotta{ --bg: #f7efe8; --shape: #e8c9b5; --ink: #4a2c1f; --accent: #b25a35; }
+  body.nachtgold { --bg: #1d2737; --shape: #283850; --ink: #e8d6a8; --accent: #c9a75e; }
+  body.smaragd   { --bg: #12332c; --shape: #1b4339; --ink: #e9dcb6; --accent: #c9a75e; }
+  body.schwarz   { --bg: #ffffff; --shape: #f0f0f0; --ink: #111111; --accent: #111111; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e6e2da; }
+  body { display: flex; gap: 24px; padding: 24px; align-items: flex-start; font-family: system-ui, sans-serif; }
+
+  .panel { width: 330px; flex-shrink: 0; background: #fff; border-radius: 12px; padding: 18px; font-size: 13px; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 2px 10px rgba(0,0,0,.08); color: #222; }
+  .panel h1 { font-size: 17px; margin: 0 0 4px; }
+  .panel p.hint { color: #666; margin: 0 0 12px; line-height: 1.4; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin: 16px 0 8px; border-top: 1px solid #eee; padding-top: 12px; }
+  .panel label { display: block; margin: 8px 0 3px; font-weight: 600; }
+  .panel label.cb { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+  .panel input[type=text], .panel select, .panel textarea { width: 100%; padding: 7px 9px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+  .panel textarea.ar { font-family: 'Amiri', serif; font-size: 18px; direction: rtl; min-height: 60px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #ddd; cursor: pointer; }
+  .chips button.on { border-color: #222; }
+  .print-btn { width: 100%; margin-top: 16px; padding: 12px; font: 600 14px system-ui; background: #222; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+  .panel small { color: #777; display: block; margin-top: 3px; line-height: 1.35; }
+
+  /* ---------- Poster ---------- */
+  .page { --w: 210mm; --h: 297mm; --u: calc(var(--w) / 100);
+    width: var(--w); height: var(--h); background: var(--bg); position: relative; overflow: hidden; box-shadow: 0 6px 30px rgba(0,0,0,.18); color: var(--ink); }
+  .frame { position: absolute; inset: calc(var(--u) * 5); border: calc(var(--u) * .25) solid var(--accent); opacity: .5; }
+  .shape { position: absolute; left: 50%; transform: translateX(-50%); background: var(--shape); }
+  .shape::after { content: ''; position: absolute; border: calc(var(--u) * .25) solid var(--accent); opacity: .55; }
+  /* Layout: Bogen */
+  .l-bogen .shape { top: calc(var(--h) * .13); width: calc(var(--u) * 68); height: calc(var(--h) * .6); border-radius: calc(var(--u) * 34) calc(var(--u) * 34) 0 0; }
+  .l-bogen .shape::after { inset: calc(var(--u) * 2.2) calc(var(--u) * 2.2) 0; border-bottom: 0; border-radius: calc(var(--u) * 32) calc(var(--u) * 32) 0 0; }
+  .l-bogen .text { top: calc(var(--h) * .13 + var(--u) * 14); height: calc(var(--h) * .6 - var(--u) * 16); width: calc(var(--u) * 60); }
+  .l-bogen .star { top: calc(var(--h) * .13 + var(--u) * 8); }
+  .l-bogen .sub { top: calc(var(--h) * .76); }
+  /* Layout: Kreis */
+  .l-kreis .shape { top: calc(var(--h) * .5 - var(--u) * 40); width: calc(var(--u) * 76); height: calc(var(--u) * 76); border-radius: 50%; top: calc(var(--h) * .42 - var(--u) * 38); }
+  .l-kreis .shape::after { inset: calc(var(--u) * 2.2); border-radius: 50%; }
+  .l-kreis .text { top: calc(var(--h) * .42 - var(--u) * 28); height: calc(var(--u) * 56); width: calc(var(--u) * 58); }
+  .l-kreis .star { display: none; }
+  .l-kreis .sub { top: calc(var(--h) * .42 + var(--u) * 46); }
+  /* Layout: Minimal */
+  .l-minimal .shape { display: none; }
+  .l-minimal .text { top: calc(var(--h) * .2); height: calc(var(--h) * .44); width: calc(var(--u) * 76); }
+  .l-minimal .star { top: calc(var(--h) * .14); }
+  .l-minimal .sub { top: calc(var(--h) * .7); }
+
+  .text { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; text-align: center; direction: rtl; }
+  .text span { display: inline-block; line-height: 1.95; color: var(--ink); }
+  .star { position: absolute; left: 50%; transform: translateX(-50%); width: calc(var(--u) * 5); color: var(--accent); }
+  .sub { position: absolute; left: calc(var(--u) * 10); right: calc(var(--u) * 10); text-align: center; }
+  .sub .tr { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: calc(var(--u) * 4.2); letter-spacing: .28em; text-indent: .28em; text-transform: uppercase; line-height: 1.2; }
+  .sub .de { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: calc(var(--u) * 3.3); color: var(--accent); margin-top: calc(var(--u) * 2.2); line-height: 1.35; }
+  .sub .ref { font-family: 'Jost', sans-serif; font-size: calc(var(--u) * 1.9); letter-spacing: .25em; text-transform: uppercase; margin-top: calc(var(--u) * 2); opacity: .7; }
+
+  @page { size: 210mm 297mm; margin: 0; }
+  @media print {
+    html, body { background: none; padding: 0; display: block; }
+    .panel { display: none; }
+    .page { box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+<style id="pagesize"></style>
+</head>
+<body class="sand">
+
+<aside class="panel">
+  <h1>Islamische Wandkunst</h1>
+  <p class="hint">Spruch wählen, Stil und Farbe einstellen, dann <b>„Als PDF speichern“</b>.</p>
+
+  <h2>Spruch</h2>
+  <select id="preset"></select>
+  <label>Arabischer Text</label>
+  <textarea class="ar" data-k="ar" dir="rtl"></textarea>
+  <label class="cb"><input type="checkbox" data-c="harakat" checked> Vokalzeichen (Harakat) anzeigen</label>
+  <label>Umschrift</label>
+  <input type="text" data-k="tr">
+  <label>Übersetzung</label>
+  <input type="text" data-k="de">
+  <label>Quelle (z. B. Sure 94:6)</label>
+  <input type="text" data-k="ref">
+
+  <h2>Kalligrafie-Schrift</h2>
+  <select data-k="font">
+    <option value="Amiri">Naskh: klassisch (Amiri)</option>
+    <option value="Scheherazade New">Naskh: weich (Scheherazade)</option>
+    <option value="Aref Ruqaa">Ruqaa: handschriftlich</option>
+    <option value="Reem Kufi">Kufi: geometrisch, modern</option>
+  </select>
+
+  <h2>Layout</h2>
+  <select data-k="layout">
+    <option value="bogen">Bogen</option>
+    <option value="kreis">Kreis</option>
+    <option value="minimal">Minimal</option>
+  </select>
+
+  <h2>Farbe</h2>
+  <div class="chips" id="themes">
+    <button data-t="sand" style="background:#ead7c2" class="on" title="Sand"></button>
+    <button data-t="salbei" style="background:#d9e0cf" title="Salbei"></button>
+    <button data-t="terrakotta" style="background:#e8c9b5" title="Terrakotta"></button>
+    <button data-t="nachtgold" style="background:#1d2737" title="Nachtblau & Gold"></button>
+    <button data-t="smaragd" style="background:#12332c" title="Smaragd & Gold"></button>
+    <button data-t="schwarz" style="background:#fff" title="Schwarz-Weiß"></button>
+  </div>
+
+  <h2>Untertitel</h2>
+  <label class="cb"><input type="checkbox" data-c="showTr" checked> Umschrift zeigen</label>
+  <label class="cb"><input type="checkbox" data-c="showDe" checked> Übersetzung zeigen</label>
+  <label class="cb"><input type="checkbox" data-c="showRef" checked> Quelle zeigen</label>
+
+  <h2>Format</h2>
+  <select data-k="size">
+    <option value="A">DIN A (A4, A3, A2 …)</option>
+    <option value="34">3:4 (30×40, 60×80 cm)</option>
+    <option value="45">4:5 (40×50 cm)</option>
+    <option value="23">2:3 (20×30, 40×60 cm)</option>
+    <option value="57">5:7 (50×70 cm)</option>
+  </select>
+
+  <button class="print-btn" onclick="window.print()">Als PDF speichern / Drucken</button>
+  <small>Hinweis: Texte aus dem Koran bitte immer gegenprüfen lassen.</small>
+</aside>
+
+<main class="page l-bogen" id="page">
+  <div class="frame"></div>
+  <div class="shape"></div>
+  <svg class="star" viewBox="0 0 100 100" fill="currentColor"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/></svg>
+  <div class="text"><span id="t-ar"></span></div>
+  <div class="sub"><div class="tr" id="t-tr"></div><div class="de" id="t-de"></div><div class="ref" id="t-ref"></div></div>
+</main>
+
+<script>
+// Sprüche: arabisch mit Harakat, Umschrift, deutsche Übersetzung, Quelle
+const PRESETS = {
+  bismillah:   { name: 'Bismillah',                 ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', tr: 'Bismillahir Rahmanir Rahim', de: 'Im Namen Allahs, des Allerbarmers, des Barmherzigen', ref: '' },
+  alhamdulillah:{ name: 'Alhamdulillah',            ar: 'الْحَمْدُ لِلَّهِ', tr: 'Alhamdulillah', de: 'Alles Lob gebührt Allah', ref: '' },
+  mashallah:   { name: 'Mashallah',                 ar: 'مَا شَاءَ اللَّهُ', tr: 'Mashallah', de: 'Was Allah will', ref: '' },
+  subhanallah: { name: 'SubhanAllah',               ar: 'سُبْحَانَ اللَّهِ', tr: 'SubhanAllah', de: 'Gepriesen sei Allah', ref: '' },
+  allahuakbar: { name: 'Allahu Akbar',              ar: 'اللَّهُ أَكْبَرُ', tr: 'Allahu Akbar', de: 'Allah ist größer', ref: '' },
+  tawakkul:    { name: 'Tawakkaltu ʿala Allah',     ar: 'تَوَكَّلْتُ عَلَى اللَّهِ', tr: 'Tawakkaltu ʿala Allah', de: 'Ich vertraue auf Allah', ref: '' },
+  yusra:       { name: 'Inna maʿal ʿusri yusra',    ar: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا', tr: 'Inna maʿal ʿusri yusra', de: 'Wahrlich, mit der Erschwernis kommt Erleichterung', ref: 'Sure 94 · Vers 6' },
+  zidni:       { name: 'Rabbi zidni ʿilma',         ar: 'رَبِّ زِدْنِي عِلْمًا', tr: 'Rabbi zidni ʿilma', de: 'Mein Herr, mehre mein Wissen', ref: 'Sure 20 · Vers 114' },
+  hasbuna:     { name: 'Hasbunallah',               ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', tr: 'Hasbunallahu wa niʿmal wakil', de: 'Allah genügt uns, und welch vorzüglicher Sachwalter ist Er', ref: 'Sure 3 · Vers 173' },
+  salam:       { name: 'Assalamu alaikum (Eingang)', ar: 'السَّلَامُ عَلَيْكُمْ', tr: 'Assalamu alaikum', de: 'Friede sei mit euch', ref: '' },
+  custom:      { name: 'Eigener Text …',            ar: '', tr: '', de: '', ref: '' },
+};
+
+var state = { preset: 'bismillah', theme: 'sand', harakat: true, showTr: true, showDe: true, showRef: true, font: 'Amiri', layout: 'bogen', size: 'A', ...PRESETS.bismillah };
+const SIZES = { A: [210, 297], '34': [210, 280], '45': [210, 262.5], '23': [210, 315], '57': [210, 294] };
+const stripHarakat = t => t.replace(/[ً-ٰٟۖ-ۭ]/g, '');
+
+const sel = document.getElementById('preset');
+sel.innerHTML = Object.entries(PRESETS).map(([k, p]) => `<option value="${k}">${p.name}</option>`).join('');
+sel.addEventListener('change', () => applyPreset(sel.value));
+
+function applyPreset(k) {
+  state.preset = k;
+  if (k !== 'custom') Object.assign(state, { ar: PRESETS[k].ar, tr: PRESETS[k].tr, de: PRESETS[k].de, ref: PRESETS[k].ref });
+  syncInputs(); render();
+}
+function syncInputs() {
+  sel.value = state.preset;
+  document.querySelectorAll('[data-k]').forEach(el => { if (state[el.dataset.k] !== undefined) el.value = state[el.dataset.k]; });
+  document.querySelectorAll('[data-c]').forEach(el => el.checked = !!state[el.dataset.c]);
+}
+
+function render() {
+  const s = state;
+  document.body.className = s.theme;
+  const page = document.getElementById('page');
+  page.className = 'page l-' + s.layout;
+  const [w, h] = SIZES[s.size] || SIZES.A;
+  page.style.setProperty('--w', w + 'mm'); page.style.setProperty('--h', h + 'mm');
+  document.getElementById('pagesize').textContent = `@page { size: ${w}mm ${h}mm; margin: 0; }`;
+  const ar = document.getElementById('t-ar');
+  const txt = (s.harakat ? s.ar : stripHarakat(s.ar)).trim();
+  // Lange Sprüche ausgewogen auf zwei Zeilen verteilen (oder Zeilenumbruch selbst im Text setzen)
+  let lines = txt.split('\n');
+  const words = txt.split(/\s+/);
+  if (lines.length === 1 && words.length >= 3 && stripHarakat(txt).length > 13) {
+    let best = 1, diff = 1e9;
+    for (let i = 1; i < words.length; i++) {
+      const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
+      if (d < diff) { diff = d; best = i; }
+    }
+    lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+  }
+  ar.innerHTML = '';
+  lines.forEach((l, i) => { if (i) ar.appendChild(document.createElement('br')); ar.appendChild(document.createTextNode(l)); });
+  ar.style.fontFamily = `'${s.font}', 'Amiri', serif`;
+  const trEl = document.getElementById('t-tr');
+  trEl.textContent = s.showTr ? s.tr : '';
+  trEl.style.fontSize = (s.tr || '').length > 18 ? 'calc(var(--u) * 3.1)' : '';
+  document.getElementById('t-de').textContent = s.showDe && s.de ? `„${s.de}“` : '';
+  document.getElementById('t-ref').textContent = s.showRef ? s.ref : '';
+  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.t === s.theme));
+  fit();
+}
+
+// Text so groß wie möglich einpassen; lange Sprüche dürfen auf zwei Zeilen umbrechen
+function fit() {
+  const box = document.querySelector('.text'), sp = document.getElementById('t-ar');
+  const u = document.getElementById('page').clientWidth / 100;
+  sp.style.whiteSpace = 'nowrap';
+  let size = u * 32;
+  sp.style.fontSize = size + 'px';
+  while ((sp.offsetWidth > box.clientWidth * .96 || sp.offsetHeight > box.clientHeight * .9) && size > u * 3) {
+    size -= u * .4; sp.style.fontSize = size + 'px';
+  }
+}
+
+document.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { state[el.dataset.k] = el.value; if (el.dataset.k === 'ar') state.preset = 'custom', sel.value = 'custom'; render(); }));
+document.querySelectorAll('[data-c]').forEach(el => el.addEventListener('change', () => { state[el.dataset.c] = el.checked; render(); }));
+document.querySelectorAll('#themes button').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.t; render(); }));
+
+window.applyOrder = (o) => {
+  if (o.preset && o.preset !== 'custom') Object.assign(state, PRESETS[o.preset]);
+  Object.assign(state, o);
+  syncInputs(); render();
+};
+window.PRESETS = PRESETS;
+syncInputs(); render();
+document.fonts && document.fonts.ready.then(fit);
+</script>
+</body>
+</html>

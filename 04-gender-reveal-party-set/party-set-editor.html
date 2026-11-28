@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gender Reveal Party-Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Gleiche Farbwelten wie die Ratekarten (03) – alles passt als Set zusammen */
+  :root { --bg: #fffaf5; --ink: #3d3340; --girl: #e48aa6; --girl-soft: #fbe3ea; --boy: #6fa3d1; --boy-soft: #e0edf8; --line: #cbbfc6; }
+  body.pastell { --bg: #fffaf5; --ink: #3d3340; --girl: #e48aa6; --girl-soft: #fbe3ea; --boy: #6fa3d1; --boy-soft: #e0edf8; --line: #cbbfc6; }
+  body.boho    { --bg: #f8f3ec; --ink: #4a3b33; --girl: #c98478; --girl-soft: #f2dfd9; --boy: #7f9aa8; --boy-soft: #dfe8ec; --line: #cdbfb2; }
+  body.kraeftig{ --bg: #ffffff; --ink: #222222; --girl: #e0457b; --girl-soft: #fde0ea; --boy: #2f7fd0; --boy-soft: #dcebfb; --line: #bbbbbb; }
+  body.gold    { --bg: #fbf7ef; --ink: #3b3226; --girl: #d99aa5; --girl-soft: #f6e4e6; --boy: #9bb6cc; --boy-soft: #e5edf3; --line: #c8a96a; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e6e2da; }
+  body { display: flex; gap: 24px; padding: 24px; align-items: flex-start; font-family: 'Jost', system-ui, sans-serif; color: var(--ink); }
+  .sheets { display: flex; flex-direction: column; gap: 24px; }
+
+  .panel { width: 330px; flex-shrink: 0; background: #fff; border-radius: 12px; padding: 18px; font: 13px system-ui, sans-serif; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 2px 10px rgba(0,0,0,.08); color: #222; }
+  .panel h1 { font-size: 17px; margin: 0 0 4px; }
+  .panel p.hint { color: #666; margin: 0 0 12px; line-height: 1.4; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #888; margin: 16px 0 8px; border-top: 1px solid #eee; padding-top: 12px; }
+  .panel label { display: block; margin: 8px 0 3px; font-weight: 600; }
+  .panel label.cb { font-weight: 400; display: flex; gap: 8px; align-items: center; margin: 5px 0; }
+  .panel input[type=text], .panel select { width: 100%; padding: 7px 9px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+  .chips { display: flex; gap: 6px; }
+  .chips button { flex: 1; padding: 7px 4px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; font: 12px system-ui; background: #fff; }
+  .chips button.on { border-color: #222; }
+  .chips i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 2px; vertical-align: -1px; }
+  .print-btn { width: 100%; margin-top: 16px; padding: 12px; font: 600 14px system-ui; background: #222; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+  .panel small { color: #777; display: block; margin-top: 3px; line-height: 1.35; }
+
+  .page { width: 210mm; height: 297mm; background: var(--bg); position: relative; box-shadow: 0 6px 30px rgba(0,0,0,.18); overflow: hidden; }
+  .hidden { display: none !important; }
+  .script { font-family: 'Dancing Script', cursive; font-weight: 700; line-height: 1; }
+  .caps { text-transform: uppercase; letter-spacing: .2em; }
+  .b { color: var(--boy); } .g { color: var(--girl); }
+  .cut-v, .cut-h { position: absolute; border: 0 dashed #b9b1b5; }
+  .cut-v { left: 50%; top: 0; bottom: 0; border-left-width: .25mm; }
+  .cut-h { top: 50%; left: 0; right: 0; border-top-width: .25mm; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; width: 100%; height: 100%; }
+  .balloons svg { height: 100%; }
+  .balloons { display: flex; justify-content: center; }
+
+  /* Einladung A6 */
+  .inv { padding: 10mm 8mm 8mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+  .inv .balloons { height: 22mm; margin-bottom: 3mm; }
+  .inv .t { font-size: 27pt; }
+  .inv .s { font-size: 7.4pt; margin: 2.5mm 0 4mm; }
+  .inv .names { font-size: 20pt; margin-bottom: 5mm; }
+  .inv dl { margin: 0 0 4mm; width: 100%; display: grid; grid-template-columns: 1fr; gap: 3.4mm; }
+  .inv dt { font-size: 6.4pt; letter-spacing: .25em; text-transform: uppercase; opacity: .7; }
+  .inv dd { margin: .6mm 0 0; font-size: 9.8pt; font-weight: 500; }
+  .inv .dress { font-size: 7.8pt; padding: 2mm 3mm; border-radius: 2mm; background: linear-gradient(90deg, var(--boy-soft), var(--girl-soft)); width: 100%; }
+
+  /* Story / WhatsApp 1080×1920 */
+  .story { width: 1080px; height: 1920px; background: var(--bg); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 200px 110px 150px; box-shadow: 0 6px 30px rgba(0,0,0,.18); }
+  .story .balloons { height: 330px; margin-bottom: 40px; }
+  .story .t { font-size: 118px; white-space: nowrap; }
+  .story .s { font-size: 30px; margin: 40px 0 70px; }
+  .story .names { font-size: 88px; margin-bottom: 80px; }
+  .story dl { margin: 0; display: grid; gap: 46px; }
+  .story dt { font-size: 26px; letter-spacing: .3em; text-transform: uppercase; opacity: .7; }
+  .story dd { margin: 10px 0 0; font-size: 40px; font-weight: 500; }
+  .story .dress { margin-top: auto; font-size: 34px; padding: 30px 40px; border-radius: 28px; background: linear-gradient(90deg, var(--boy-soft), var(--girl-soft)); width: 100%; }
+  .story .blob { position: absolute; border-radius: 50%; opacity: .5; }
+
+  /* Willkommensschild */
+  .welcome { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22mm 16mm 18mm; }
+  .welcome .balloons { height: 52mm; margin-bottom: 8mm; }
+  .welcome .w { font-size: 72pt; }
+  .welcome .s { font-size: 12pt; margin: 6mm 0 3mm; }
+  .welcome .names { font-size: 40pt; margin-bottom: 16mm; }
+  .welcome .big { font-size: 60pt; line-height: 1.15; }
+  .welcome .big span { display: block; }
+  .welcome .big .or { font-size: 26pt; color: var(--ink); }
+  .welcome .date { margin-top: auto; font-size: 11pt; }
+  .welcome .band { position: absolute; left: 0; width: 210mm; height: 7mm; }
+  .welcome .band-top { top: 0; background: repeating-linear-gradient(90deg, var(--boy) 0 14mm, var(--girl) 14mm 28mm); opacity: .55; }
+  .welcome .band-bot { bottom: 0; background: repeating-linear-gradient(90deg, var(--girl) 0 14mm, var(--boy) 14mm 28mm); opacity: .55; }
+
+  /* Cupcake-Topper 5 cm */
+  .toppers { display: grid; grid-template-columns: repeat(3, 54mm); grid-auto-rows: 54mm; gap: 2mm 8mm; justify-content: center; padding-top: 10mm; }
+  .top { width: 54mm; height: 54mm; border-radius: 50%; border: .3mm dashed #b9b1b5; display: flex; align-items: center; justify-content: center; }
+  .top > div { width: 50mm; height: 50mm; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .top .tb { background: var(--boy-soft); } .top .tg { background: var(--girl-soft); } .top .tn { background: linear-gradient(90deg, var(--boy-soft) 50%, var(--girl-soft) 50%); }
+  .top .q { font-size: 30pt; } .top .l { font-size: 7pt; margin-top: 1mm; }
+  .top .balloons { height: 22mm; }
+
+  /* Wimpelkette: 2 Wimpel pro A4 */
+  .pennants { display: grid; grid-template-rows: 1fr 1fr; height: 100%; }
+  .pen { display: flex; justify-content: center; align-items: flex-start; padding-top: 6mm; position: relative; }
+  .pen svg { width: 150mm; height: 140mm; }
+  .pen + .pen { border-top: .25mm dashed #b9b1b5; }
+
+  /* Rubbelkarten */
+  .scr { padding: 10mm 8mm 7mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+  .scr .balloons { height: 22mm; margin-bottom: 2mm; }
+  .scr .t { font-size: 32pt; }
+  .scr .s { font-size: 7.2pt; margin: 2mm 0 4mm; }
+  .scr .circle { width: 50mm; height: 50mm; border-radius: 50%; border: .35mm dashed var(--line); display: flex; align-items: center; justify-content: center; position: relative; }
+  .scr .hide { font-size: 21pt; line-height: 1.05; }
+  .scr .hint { font-size: 7.4pt; opacity: .7; }
+  .scr .from { font-size: 16pt; }
+  .label { position: absolute; right: 4mm; bottom: 3mm; font-size: 6pt; opacity: .35; letter-spacing: .1em; }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: none; padding: 0; display: block; }
+    .panel, .story { display: none !important; }
+    .sheets { display: block; }
+    .page { box-shadow: none; break-after: page; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body class="pastell">
+
+<aside class="panel">
+  <h1>Gender Reveal Party-Set</h1>
+  <p class="hint">Daten eintragen, Teile auswählen, dann <b>„Als PDF speichern“</b>. Die WhatsApp-/Story-Einladung wird nicht gedruckt. Sie wird als Bild gespeichert (Rechtsklick → „Bild speichern“ bzw. per Render-Skript).</p>
+
+  <h2>Farbe</h2>
+  <div class="chips" id="themes">
+    <button data-t="pastell" class="on"><i style="background:#e48aa6"></i><i style="background:#6fa3d1"></i> Pastell</button>
+    <button data-t="boho"><i style="background:#c98478"></i><i style="background:#7f9aa8"></i> Boho</button>
+    <button data-t="kraeftig"><i style="background:#e0457b"></i><i style="background:#2f7fd0"></i> Kräftig</button>
+    <button data-t="gold"><i style="background:#d99aa5"></i><i style="background:#c8a96a"></i> Gold</button>
+  </div>
+  <label>Sprache</label>
+  <select data-k="lang"><option value="de">Deutsch</option><option value="en">English</option></select>
+
+  <h2>Party</h2>
+  <label>Eltern</label>
+  <input type="text" data-k="parents" value="Sarah & Ahmed">
+  <label>Datum</label>
+  <input type="text" data-k="date" value="Samstag, 12. Dezember 2026">
+  <label>Uhrzeit</label>
+  <input type="text" data-k="time" value="15:00 Uhr">
+  <label>Ort</label>
+  <input type="text" data-k="place" value="Gartenstraße 5, Hamburg">
+  <label>Zusage</label>
+  <input type="text" data-k="rsvp" value="Bitte bis 5. Dezember bei Sarah: 0170 1234567">
+  <label>Dresscode / Hinweis</label>
+  <input type="text" data-k="dress" value="Komm in Blau oder Rosa, je nachdem, worauf du tippst!">
+
+  <h2>Teile</h2>
+  <label class="cb"><input type="checkbox" data-p="invites" checked> Einladungen (4 × A6)</label>
+  <label class="cb"><input type="checkbox" data-p="story" checked> WhatsApp-/Story-Einladung</label>
+  <label class="cb"><input type="checkbox" data-p="welcome" checked> Willkommensschild (A4)</label>
+  <label class="cb"><input type="checkbox" data-p="toppers" checked> Cupcake-Topper (15 × 5 cm)</label>
+  <label class="cb"><input type="checkbox" data-p="banner" checked> Wimpelkette</label>
+  <label class="cb"><input type="checkbox" data-p="scratchBoy"> Rubbelkarten: Junge</label>
+  <label class="cb"><input type="checkbox" data-p="scratchGirl"> Rubbelkarten: Mädchen</label>
+  <small>Rubbelkarten: Rubbel-Aufkleber (rund, ca. 40 mm) über den Kreis kleben. Die Person, die das Geschlecht kennt, druckt die richtige Version.</small>
+
+  <button class="print-btn" onclick="window.print()">Als PDF speichern / Drucken</button>
+</aside>
+
+<div class="sheets" id="sheets"></div>
+
+<script>
+var state = { theme: 'pastell', pages: { invites: true, story: true, welcome: true, toppers: true, banner: true, scratchBoy: false, scratchGirl: false } };
+document.querySelectorAll('[data-k]').forEach(el => state[el.dataset.k] = el.value);
+
+const T = {
+  de: { boy: 'Junge', girl: 'Mädchen', or: 'oder', q: ['Junge', 'oder', 'Mädchen?'], invSub: 'Feiert mit uns die große Enthüllung', with: 'mit',
+        when: 'Wann', where: 'Wo', rsvp: 'Zusage', welcome: 'Willkommen', welcomeSub: 'zur Gender Reveal Party von', teamB: 'Team Junge', teamG: 'Team Mädchen',
+        banner: 'JUNGE♥ODER♥MÄDCHEN?', scratchT: 'Rubbel frei!', scratchS: 'und finde heraus, was es wird', itsB: ['Es ist ein', 'Junge!'], itsG: ['Es ist ein', 'Mädchen!'],
+        scratchHint: 'Mit einer Münze vorsichtig freirubbeln', love: 'In Liebe,', cut: 'Schneidelinie' },
+  en: { boy: 'Boy', girl: 'Girl', or: 'or', q: ['Boy', 'or', 'Girl?'], invSub: 'Join us for the big reveal', with: 'with',
+        when: 'When', where: 'Where', rsvp: 'RSVP', welcome: 'Welcome', welcomeSub: 'to the gender reveal party of', teamB: 'Team Boy', teamG: 'Team Girl',
+        banner: 'BOY♥OR♥GIRL?', scratchT: 'Scratch off!', scratchS: 'and find out what it is', itsB: ["It's a", 'Boy!'], itsG: ["It's a", 'Girl!'],
+        scratchHint: 'Gently scratch with a coin', love: 'With love,', cut: 'cut line' }
+};
+const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const balloons = `<svg viewBox="0 0 120 100">
+  <path d="M42 62 Q46 80 58 96" stroke="var(--line)" stroke-width="1.2" fill="none"/>
+  <path d="M78 58 Q72 78 60 96" stroke="var(--line)" stroke-width="1.2" fill="none"/>
+  <ellipse cx="40" cy="36" rx="22" ry="27" fill="var(--girl)"/><path d="M37 62 l3 -3 l3 3z" fill="var(--girl)"/>
+  <ellipse cx="80" cy="32" rx="22" ry="27" fill="var(--boy)"/><path d="M77 58 l3 -3 l3 3z" fill="var(--boy)"/>
+  <ellipse cx="32" cy="25" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(-20 32 25)"/>
+  <ellipse cx="72" cy="21" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(-20 72 21)"/>
+</svg>`;
+const title = t => `<span class="b">${t.q[0]}</span> ${t.q[1]} <span class="g">${t.q[2]}</span>`;
+const details = (s, t) => `<dl>
+  <div><dt>${t.when}</dt><dd>${esc(s.date)}${s.time ? ' · ' + esc(s.time) : ''}</dd></div>
+  <div><dt>${t.where}</dt><dd>${esc(s.place)}</dd></div>
+  ${s.rsvp ? `<div><dt>${t.rsvp}</dt><dd>${esc(s.rsvp)}</dd></div>` : ''}</dl>`;
+
+function invites(s, t) {
+  const c = `<div class="inv"><div class="balloons">${balloons}</div>
+    <div class="script t">${title(t)}</div><div class="caps s">${t.invSub}</div>
+    <div class="script names">${esc(s.parents)}</div>${details(s, t)}
+    ${s.dress ? `<div class="dress">${esc(s.dress)}</div>` : ''}</div>`;
+  return `<main class="page" data-part="invites"><div class="grid4">${c.repeat(4)}</div><div class="cut-v"></div><div class="cut-h"></div></main>`;
+}
+function story(s, t) {
+  return `<div class="story" id="story" data-part="story">
+    <div class="blob" style="width:520px;height:520px;left:-180px;top:-160px;background:var(--boy-soft)"></div>
+    <div class="blob" style="width:600px;height:600px;right:-220px;bottom:-200px;background:var(--girl-soft)"></div>
+    <div class="balloons" style="position:relative">${balloons}</div>
+    <div class="script t" style="position:relative">${title(t)}</div><div class="caps s" style="position:relative">${t.invSub}</div>
+    <div class="script names" style="position:relative">${esc(s.parents)}</div><div style="position:relative">${details(s, t)}</div>
+    ${s.dress ? `<div class="dress" style="position:relative">${esc(s.dress)}</div>` : ''}</div>`;
+}
+function welcome(s, t) {
+  return `<main class="page welcome" data-part="welcome"><div class="band band-top"></div><div class="band band-bot"></div>
+    <div class="balloons">${balloons}</div>
+    <div class="script w">${t.welcome}</div><div class="caps s">${t.welcomeSub}</div>
+    <div class="script names">${esc(s.parents)}</div>
+    <div class="script big"><span class="b">${t.teamB}</span><span class="or">${t.or}</span><span class="g">${t.teamG}</span></div>
+    <div class="caps date">${esc(s.date)}</div></main>`;
+}
+function toppers(s, t) {
+  const kinds = [
+    `<div class="tn"><div class="balloons">${balloons}</div></div>`,
+    `<div class="tb"><div class="script q b">${t.boy}?</div></div>`,
+    `<div class="tg"><div class="script q g">${t.girl}?</div></div>`,
+    `<div class="tn"><div class="script q" style="font-size:44pt">?</div></div>`,
+    `<div class="tb"><div class="script q b" style="font-size:20pt">${t.teamB}</div></div>`,
+    `<div class="tg"><div class="script q g" style="font-size:20pt">${t.teamG}</div></div>`];
+  const order = [0, 1, 2, 3, 4, 5, 2, 0, 1, 5, 3, 4, 1, 2, 0];
+  return `<main class="page" data-part="toppers"><div class="toppers">${order.map(i => `<div class="top">${kinds[i]}</div>`).join('')}</div>
+    <div class="label caps">Cupcake-Topper · Ø 5 cm</div></main>`;
+}
+function pennant(ch, i) {
+  const boy = i % 2 === 0, fill = boy ? 'var(--boy-soft)' : 'var(--girl-soft)', ink = boy ? 'var(--boy)' : 'var(--girl)';
+  const inner = ch === '♥'
+    ? `<path d="M75 92 C55 76 48 62 58 54 C65 49 72 52 75 58 C78 52 85 49 92 54 C102 62 95 76 75 92z" fill="${ink}"/>`
+    : `<text x="75" y="${ch === '?' ? 82 : 78}" text-anchor="middle" font-family="${ch === '?' ? 'Dancing Script' : 'Jost'}" font-weight="600" font-size="${ch === '?' ? 70 : 54}" fill="${ink}">${ch}</text>`;
+  return `<div class="pen"><svg viewBox="0 0 150 140">
+    <path d="M2 2 H148 L75 138 Z" fill="${fill}" stroke="var(--line)" stroke-width=".6" stroke-dasharray="2 2"/>
+    <circle cx="14" cy="12" r="2.6" fill="none" stroke="var(--line)" stroke-width=".6"/><circle cx="136" cy="12" r="2.6" fill="none" stroke="var(--line)" stroke-width=".6"/>
+    ${inner}</svg></div>`;
+}
+function banner(s, t) {
+  const chars = [...t.banner];
+  let html = '';
+  for (let i = 0; i < chars.length; i += 2)
+    html += `<main class="page" data-part="banner"><div class="pennants">${pennant(chars[i], i)}${chars[i + 1] ? pennant(chars[i + 1], i + 1) : ''}</div><div class="label caps">Wimpelkette ${i / 2 + 1}/${Math.ceil(chars.length / 2)}</div></main>`;
+  return html;
+}
+function scratch(s, t, boy) {
+  const its = boy ? t.itsB : t.itsG;
+  const c = `<div class="scr"><div class="balloons">${balloons}</div>
+    <div class="script t">${t.scratchT}</div><div class="caps s">${t.scratchS}</div>
+    <div class="circle"><div class="script hide ${boy ? 'b' : 'g'}">${its[0]}<br>${its[1]}</div></div>
+    <div class="script from">${t.love} ${esc(s.parents)}</div>
+    <div class="hint">${t.scratchHint}</div></div>`;
+  return `<main class="page" data-part="${boy ? 'scratchBoy' : 'scratchGirl'}"><div class="grid4">${c.repeat(4)}</div><div class="cut-v"></div><div class="cut-h"></div>
+    <div class="label caps">${boy ? t.boy : t.girl}</div></main>`;
+}
+
+function render() {
+  const s = state, t = T[s.lang] || T.de, p = s.pages;
+  document.body.className = s.theme;
+  document.getElementById('sheets').innerHTML = [
+    p.story ? story(s, t) : '', p.invites ? invites(s, t) : '', p.welcome ? welcome(s, t) : '',
+    p.toppers ? toppers(s, t) : '', p.banner ? banner(s, t) : '',
+    p.scratchBoy ? scratch(s, t, true) : '', p.scratchGirl ? scratch(s, t, false) : ''].join('');
+  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', b.dataset.t === s.theme));
+  document.querySelectorAll('[data-p]').forEach(c => c.checked = !!p[c.dataset.p]);
+}
+
+document.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { state[el.dataset.k] = el.value; render(); }));
+document.querySelectorAll('[data-p]').forEach(c => c.addEventListener('change', () => { state.pages[c.dataset.p] = c.checked; render(); }));
+document.querySelectorAll('#themes button').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.t; render(); }));
+
+window.applyOrder = (o) => {
+  if (o.pages) o.pages = { ...state.pages, ...o.pages };
+  Object.assign(state, o);
+  document.querySelectorAll('[data-k]').forEach(el => { if (o[el.dataset.k] !== undefined) el.value = o[el.dataset.k]; });
+  render();
+};
+render();
+</script>
+</body>
+</html>

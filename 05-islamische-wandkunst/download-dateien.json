@@ -1,0 +1,12 @@
+{ "out": "../download-dateien", "sizes": ["A","34","45","23","57"], "items": [
+ {"preset":"bismillah","theme":"sand","layout":"bogen","font":"Amiri"},
+ {"preset":"alhamdulillah","theme":"sand","layout":"bogen","font":"Amiri"},
+ {"preset":"mashallah","theme":"sand","layout":"bogen","font":"Amiri"},
+ {"preset":"subhanallah","theme":"salbei","layout":"kreis","font":"Aref Ruqaa"},
+ {"preset":"allahuakbar","theme":"nachtgold","layout":"bogen","font":"Scheherazade New"},
+ {"preset":"tawakkul","theme":"terrakotta","layout":"kreis","font":"Aref Ruqaa"},
+ {"preset":"yusra","theme":"smaragd","layout":"bogen","font":"Amiri"},
+ {"preset":"zidni","theme":"salbei","layout":"minimal","font":"Amiri"},
+ {"preset":"hasbuna","theme":"nachtgold","layout":"kreis","font":"Amiri"},
+ {"preset":"salam","theme":"terrakotta","layout":"bogen","font":"Reem Kufi"}
+]}
