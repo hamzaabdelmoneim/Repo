@@ -6,7 +6,7 @@
 | Manuskript (Innenteil) | `ausgabe/innenteil.pdf`: 70 Seiten, 8,5 × 11 Zoll, ohne Anschnitt, Schwarzweiß |
 | Buchcover | `ausgabe/cover.pdf`: 17,408 × 11,25 Zoll (inkl. 0,125" Anschnitt, Buchrücken 0,158") |
 
-**Vor dem Hochladen:** In `buch.json` die Felder `autor` und `impressum` ausfüllen, dann neu rendern:
+**Autor + Impressum** sind eingetragen (Hamza Abd El-Moneim). Nach Änderungen an `buch.json` neu rendern:
 `node tools/render-kdp-ramadan.js`. Sonst stehen Platzhalter auf Seite 2.
 
 ## Einstellungen bei KDP (Taschenbuch)
@@ -56,7 +56,7 @@ Ein schönes Geschenk für Ramadan und das Zuckerfest (Eid al-Fitr), für Kita, 
 - Kinderbücher › Feiertage (z. B. Ramadan / religiöse Feste)
 
 ## Zeitplan (Ramadan 2027 beginnt voraussichtlich am 8. Februar)
-1. **Jetzt:** Autor + Impressum eintragen, neu rendern, bei KDP hochladen, **Autorenexemplar (Probedruck) bestellen**
+1. **Jetzt:** bei KDP hochladen, **Autorenexemplar (Probedruck) bestellen**
 2. Probedruck prüfen: Linienstärke, Papier, Cover-Farben
 3. **Spätestens Anfang Januar veröffentlichen.** Die KDP-Prüfung dauert bis zu 72 Stunden, und das Buch braucht etwas Zeit, bis es in der Amazon-Suche auftaucht
 4. Ab Mitte Januar bewerben (Instagram/TikTok, Moscheegemeinden, Kitas)
