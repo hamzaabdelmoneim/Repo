@@ -19,6 +19,7 @@ Zwei unabhängige Produktlinien. Tipp: auf Etsy als getrennte Shop-Abschnitte an
 | `05-islamische-wandkunst/` | `premium-editor.html`: Querformat-Leinwand mit Gold-Relief auf Putz, Ton-in-Ton-Relief, Gold auf Schwarz, Schwarz minimal. Nimmt echte Kalligrafie-Dateien (PNG/SVG) und veredelt sie automatisch. `wandkunst-editor.html`: einfache Poster (Bogen/Kreis) |
 | `02-arabisches-namensposter/` | Personalisiertes Namensposter in arabischer Kalligrafie |
 | `07-kdp-ramadan-malbuch/` | Amazon-KDP-Taschenbuch „Mein Ramadan-Malbuch“: 30 Tagesbilder + Bonus, druckfertige PDFs in `ausgabe/`, Listing in `kdp-listing.md`. Neu erzeugen: `node tools/render-kdp-ramadan.js` (braucht zusätzlich `pip install fonttools uharfbuzz pypdf`) |
+| `08-kdp-ramadan-tagebuch/` | Amazon-KDP-Taschenbuch „Mein Ramadan-Tagebuch“ (6–10 Jahre): 30 Tagesseiten, Kalender, Rückblicke, Rätsel, Urkunde. Druckfertige PDFs in `ausgabe/`, Listing in `kdp-listing.md`. Neu erzeugen: `node tools/render-kdp-tagebuch.js` (nutzt Zeichnungen und Schriften aus `07-kdp-ramadan-malbuch/`) |
 
 **Werkzeuge**
 
