@@ -27,6 +27,7 @@ Zwei unabhängige Produktlinien. Tipp: auf Etsy als getrennte Shop-Abschnitte an
 | `tools/` | Skripte, die aus einer `auftrag.json` fertige PDFs erzeugen |
 | `bestellungen/` | ein Ordner pro Etsy-Bestellung |
 | `recherche/` | Ergebnisse des Recherche-Agenten |
+| `marketing/ramadan-malbuch/` | Reels (MP4), Karussell-Bilder und Posting-Plan fürs Ramadan-Malbuch. Neu erzeugen: `node tools/render-malbuch-marketing.js [--live]` |
 | `.claude/agents/` | Agenten `designer`, `marketing` und `recherche` für Claude Code |
 
 ## Agenten benutzen
